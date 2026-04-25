@@ -1,0 +1,225 @@
+{
+  "criteria": [
+    {
+      "criterion_id": "crit_01",
+      "description": "Step-therapy auto-approval: Patient must have filled at least a 30-day supply of metformin within the past 180 days to bypass prior authorization.",
+      "source_span": {
+        "span_id": "policy_crit_01",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "if the patient has filled at least a 30-day supply of metformin within the past 180 days, with the metformin fill at least 10 days prior to the GLP-1 claim, the requested GLP-1 is paid without prior authorization.",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 1"
+      }
+    },
+    {
+      "criterion_id": "crit_02",
+      "description": "Step-therapy auto-approval: The metformin fill must have occurred at least 10 days prior to the GLP-1 claim date.",
+      "source_span": {
+        "span_id": "policy_crit_02",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "if the patient has filled at least a 30-day supply of metformin within the past 180 days, with the metformin fill at least 10 days prior to the GLP-1 claim, the requested GLP-1 is paid without prior authorization.",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 1"
+      }
+    },
+    {
+      "criterion_id": "crit_03",
+      "description": "If step-therapy is not met, prior authorization is required and the patient must meet ALL criteria for initial approval (criteria crit_04 through crit_08).",
+      "source_span": {
+        "span_id": "policy_crit_03",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "If step-therapy is not met, prior authorization is required and the patient must meet ALL of the following criteria (3 and 4) for initial approval.",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 2"
+      }
+    },
+    {
+      "criterion_id": "crit_04",
+      "description": "T2DM diagnosis must be evidenced by an HbA1c \u2265 6.5% with documentation provided.",
+      "source_span": {
+        "span_id": "policy_crit_04",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "T2DM diagnosis evidenced by ONE of: A1C \u2265 6.5%; 2-hour plasma glucose \u2265 200 mg/dL during OGTT; classic hyperglycemia symptoms (polyuria, polydipsia, polyphagia) or hyperglycemic crisis with random plasma glucose \u2265 200 mg/dL; or fasting plasma glucose \u2265 126 mg/dL after \u2265 8-hour fast. Documentation is required for whichever value is cited.",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 3"
+      }
+    },
+    {
+      "criterion_id": "crit_05",
+      "description": "T2DM diagnosis must be evidenced by a 2-hour plasma glucose \u2265 200 mg/dL during an OGTT with documentation provided (alternative to crit_04).",
+      "source_span": {
+        "span_id": "policy_crit_05",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "T2DM diagnosis evidenced by ONE of: A1C \u2265 6.5%; 2-hour plasma glucose \u2265 200 mg/dL during OGTT; classic hyperglycemia symptoms (polyuria, polydipsia, polyphagia) or hyperglycemic crisis with random plasma glucose \u2265 200 mg/dL; or fasting plasma glucose \u2265 126 mg/dL after \u2265 8-hour fast. Documentation is required for whichever value is cited.",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 3"
+      }
+    },
+    {
+      "criterion_id": "crit_06",
+      "description": "T2DM diagnosis must be evidenced by classic hyperglycemia symptoms (polyuria, polydipsia, polyphagia) or hyperglycemic crisis with a random plasma glucose \u2265 200 mg/dL, with documentation (alternative to crit_04).",
+      "source_span": {
+        "span_id": "policy_crit_06",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "T2DM diagnosis evidenced by ONE of: A1C \u2265 6.5%; 2-hour plasma glucose \u2265 200 mg/dL during OGTT; classic hyperglycemia symptoms (polyuria, polydipsia, polyphagia) or hyperglycemic crisis with random plasma glucose \u2265 200 mg/dL; or fasting plasma glucose \u2265 126 mg/dL after \u2265 8-hour fast. Documentation is required for whichever value is cited.",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 3"
+      }
+    },
+    {
+      "criterion_id": "crit_07",
+      "description": "T2DM diagnosis must be evidenced by a fasting plasma glucose \u2265 126 mg/dL after at least an 8-hour fast, with documentation (alternative to crit_04).",
+      "source_span": {
+        "span_id": "policy_crit_07",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "T2DM diagnosis evidenced by ONE of: A1C \u2265 6.5%; 2-hour plasma glucose \u2265 200 mg/dL during OGTT; classic hyperglycemia symptoms (polyuria, polydipsia, polyphagia) or hyperglycemic crisis with random plasma glucose \u2265 200 mg/dL; or fasting plasma glucose \u2265 126 mg/dL after \u2265 8-hour fast. Documentation is required for whichever value is cited.",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 3"
+      }
+    },
+    {
+      "criterion_id": "crit_08",
+      "description": "Patient must meet at least ONE clinical condition: inadequate response, intolerance, or contraindication to metformin.",
+      "source_span": {
+        "span_id": "policy_crit_08",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "AND ONE of the following clinical conditions: inadequate response, intolerance, or contraindication to metformin; combination therapy required AND A1C \u2265 7.5%; established cardiovascular disease (Ozempic or liraglutide only); diagnosis of chronic kidney disease (Ozempic only); or advanced CKD with eGFR < 30 mL/min/1.73m\u00b2 (liraglutide only).",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 4"
+      }
+    },
+    {
+      "criterion_id": "crit_09",
+      "description": "Patient meets the clinical condition requirement if combination therapy is required AND A1C is \u2265 7.5% (alternative to crit_08).",
+      "source_span": {
+        "span_id": "policy_crit_09",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "AND ONE of the following clinical conditions: inadequate response, intolerance, or contraindication to metformin; combination therapy required AND A1C \u2265 7.5%; established cardiovascular disease (Ozempic or liraglutide only); diagnosis of chronic kidney disease (Ozempic only); or advanced CKD with eGFR < 30 mL/min/1.73m\u00b2 (liraglutide only).",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 4"
+      }
+    },
+    {
+      "criterion_id": "crit_10",
+      "description": "For Ozempic (semaglutide), patient meets the clinical condition requirement if there is an established cardiovascular disease diagnosis (alternative to crit_08).",
+      "source_span": {
+        "span_id": "policy_crit_10",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "AND ONE of the following clinical conditions: inadequate response, intolerance, or contraindication to metformin; combination therapy required AND A1C \u2265 7.5%; established cardiovascular disease (Ozempic or liraglutide only); diagnosis of chronic kidney disease (Ozempic only); or advanced CKD with eGFR < 30 mL/min/1.73m\u00b2 (liraglutide only).",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 4"
+      }
+    },
+    {
+      "criterion_id": "crit_11",
+      "description": "For Ozempic (semaglutide) only, patient meets the clinical condition requirement if there is a diagnosis of chronic kidney disease (alternative to crit_08).",
+      "source_span": {
+        "span_id": "policy_crit_11",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "AND ONE of the following clinical conditions: inadequate response, intolerance, or contraindication to metformin; combination therapy required AND A1C \u2265 7.5%; established cardiovascular disease (Ozempic or liraglutide only); diagnosis of chronic kidney disease (Ozempic only); or advanced CKD with eGFR < 30 mL/min/1.73m\u00b2 (liraglutide only).",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 4"
+      }
+    },
+    {
+      "criterion_id": "crit_12",
+      "description": "For continuation/renewal (stable maintenance dose \u2265 3 months), the patient must still satisfy the same T2DM diagnostic lab criterion as required for initial approval.",
+      "source_span": {
+        "span_id": "policy_crit_12",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "Continuation of therapy (stable maintenance dose \u2265 3 months): same diagnostic-lab criterion as #3 PLUS one of \u2014 demonstrated A1C reduction since starting therapy; established CVD (Ozempic or liraglutide); CKD (Ozempic); or advanced CKD with eGFR < 30 (liraglutide).",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 5"
+      }
+    },
+    {
+      "criterion_id": "crit_13",
+      "description": "For continuation/renewal, patient must have been on a stable maintenance dose for at least 3 months.",
+      "source_span": {
+        "span_id": "policy_crit_13",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "Continuation of therapy (stable maintenance dose \u2265 3 months): same diagnostic-lab criterion as #3 PLUS one of \u2014 demonstrated A1C reduction since starting therapy; established CVD (Ozempic or liraglutide); CKD (Ozempic); or advanced CKD with eGFR < 30 (liraglutide).",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 5"
+      }
+    },
+    {
+      "criterion_id": "crit_14",
+      "description": "For continuation/renewal, patient must demonstrate a demonstrated A1C reduction since starting therapy (ONE of the required continuation conditions).",
+      "source_span": {
+        "span_id": "policy_crit_14",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "Continuation of therapy (stable maintenance dose \u2265 3 months): same diagnostic-lab criterion as #3 PLUS one of \u2014 demonstrated A1C reduction since starting therapy; established CVD (Ozempic or liraglutide); CKD (Ozempic); or advanced CKD with eGFR < 30 (liraglutide).",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 5"
+      }
+    },
+    {
+      "criterion_id": "crit_15",
+      "description": "For Ozempic continuation/renewal, established CVD satisfies the continuation clinical condition (alternative to crit_14).",
+      "source_span": {
+        "span_id": "policy_crit_15",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "Continuation of therapy (stable maintenance dose \u2265 3 months): same diagnostic-lab criterion as #3 PLUS one of \u2014 demonstrated A1C reduction since starting therapy; established CVD (Ozempic or liraglutide); CKD (Ozempic); or advanced CKD with eGFR < 30 (liraglutide).",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 5"
+      }
+    },
+    {
+      "criterion_id": "crit_16",
+      "description": "For Ozempic continuation/renewal, a diagnosis of CKD satisfies the continuation clinical condition (alternative to crit_14).",
+      "source_span": {
+        "span_id": "policy_crit_16",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "Continuation of therapy (stable maintenance dose \u2265 3 months): same diagnostic-lab criterion as #3 PLUS one of \u2014 demonstrated A1C reduction since starting therapy; established CVD (Ozempic or liraglutide); CKD (Ozempic); or advanced CKD with eGFR < 30 (liraglutide).",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 5"
+      }
+    },
+    {
+      "criterion_id": "crit_17",
+      "description": "Approval period for both initial authorization and renewal is 12 months.",
+      "source_span": {
+        "span_id": "policy_crit_17",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "Approval period: 12 months for both initial authorization and renewal.",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 6"
+      }
+    },
+    {
+      "criterion_id": "crit_18",
+      "description": "Quantity level limits apply per formulary.",
+      "source_span": {
+        "span_id": "policy_crit_18",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "Quantity level limits apply per formulary.",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 7"
+      }
+    },
+    {
+      "criterion_id": "crit_19",
+      "description": "Ozempic (semaglutide) is excluded for patients with a diagnosis of Type 1 diabetes mellitus.",
+      "source_span": {
+        "span_id": "policy_crit_19",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "Type 1 diabetes mellitus (per liraglutide package-insert Limitation of Use).",
+        "location": "Contraindications / exclusions, paragraph 1"
+      }
+    },
+    {
+      "criterion_id": "crit_20",
+      "description": "Ozempic (semaglutide) must not be co-administered with any other liraglutide-containing product.",
+      "source_span": {
+        "span_id": "policy_crit_20",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "Co-administration with any other liraglutide-containing product.",
+        "location": "Contraindications / exclusions, paragraph 2"
+      }
+    }
+  ],
+  "policy_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic"
+}

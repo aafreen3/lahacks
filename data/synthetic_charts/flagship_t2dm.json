@@ -1,0 +1,262 @@
+{
+  "case_slug": "flagship",
+  "patient": {
+    "id": "pt-001",
+    "mrn": "MRN-FLAGSHIP-001",
+    "name": "John Sample",
+    "age": 54,
+    "sex": "M",
+    "dob": "1971-08-12"
+  },
+  "problem_list": [
+    {
+      "id": "prob-001",
+      "code": "E11.9",
+      "code_system": "ICD-10",
+      "description": "Type 2 diabetes mellitus without complications",
+      "onset_date": "2022-03-15",
+      "status": "active"
+    },
+    {
+      "id": "prob-002",
+      "code": "E66.9",
+      "code_system": "ICD-10",
+      "description": "Obesity, unspecified",
+      "onset_date": "2022-03-15",
+      "status": "active"
+    },
+    {
+      "id": "prob-003",
+      "code": "E78.5",
+      "code_system": "ICD-10",
+      "description": "Hyperlipidemia, unspecified",
+      "onset_date": "2023-01-10",
+      "status": "active"
+    },
+    {
+      "id": "prob-004",
+      "code": "I10",
+      "code_system": "ICD-10",
+      "description": "Essential (primary) hypertension",
+      "onset_date": "2023-01-10",
+      "status": "active"
+    }
+  ],
+  "medications": [
+    {
+      "id": "med-001",
+      "name": "metformin",
+      "dose": "1000 mg",
+      "route": "PO",
+      "frequency": "BID",
+      "start_date": "2022-04-01",
+      "status": "active",
+      "indication_ref": "prob-001"
+    },
+    {
+      "id": "med-002",
+      "name": "glipizide",
+      "dose": "10 mg",
+      "route": "PO",
+      "frequency": "daily",
+      "start_date": "2025-07-15",
+      "status": "active",
+      "indication_ref": "prob-001",
+      "notes": "Titrated from 5 mg to 10 mg daily over 4 weeks based on FBG response."
+    },
+    {
+      "id": "med-003",
+      "name": "atorvastatin",
+      "dose": "20 mg",
+      "route": "PO",
+      "frequency": "daily",
+      "start_date": "2023-01-10",
+      "status": "active",
+      "indication_ref": "prob-003"
+    },
+    {
+      "id": "med-004",
+      "name": "lisinopril",
+      "dose": "10 mg",
+      "route": "PO",
+      "frequency": "daily",
+      "start_date": "2023-01-10",
+      "status": "active",
+      "indication_ref": "prob-004"
+    }
+  ],
+  "lab_results": [
+    {
+      "id": "lab-001",
+      "name": "Hemoglobin A1c",
+      "loinc": "4548-4",
+      "value": 9.2,
+      "unit": "%",
+      "date": "2025-07-10",
+      "reference_range": "<7.0",
+      "abnormal_flag": "H"
+    },
+    {
+      "id": "lab-002",
+      "name": "Hemoglobin A1c",
+      "loinc": "4548-4",
+      "value": 8.9,
+      "unit": "%",
+      "date": "2025-12-15",
+      "reference_range": "<7.0",
+      "abnormal_flag": "H"
+    },
+    {
+      "id": "lab-003",
+      "name": "Hemoglobin A1c",
+      "loinc": "4548-4",
+      "value": 8.7,
+      "unit": "%",
+      "date": "2026-04-10",
+      "reference_range": "<7.0",
+      "abnormal_flag": "H"
+    },
+    {
+      "id": "lab-004",
+      "name": "Fasting glucose",
+      "loinc": "1558-6",
+      "value": 178,
+      "unit": "mg/dL",
+      "date": "2026-04-10",
+      "reference_range": "70-99",
+      "abnormal_flag": "H"
+    },
+    {
+      "id": "lab-005",
+      "name": "Total cholesterol",
+      "loinc": "2093-3",
+      "value": 195,
+      "unit": "mg/dL",
+      "date": "2026-04-10",
+      "reference_range": "<200"
+    },
+    {
+      "id": "lab-006",
+      "name": "HDL cholesterol",
+      "loinc": "2085-9",
+      "value": 38,
+      "unit": "mg/dL",
+      "date": "2026-04-10",
+      "reference_range": ">40",
+      "abnormal_flag": "L"
+    },
+    {
+      "id": "lab-007",
+      "name": "LDL cholesterol",
+      "loinc": "13457-7",
+      "value": 122,
+      "unit": "mg/dL",
+      "date": "2026-04-10",
+      "reference_range": "<100",
+      "abnormal_flag": "H"
+    },
+    {
+      "id": "lab-008",
+      "name": "Triglycerides",
+      "loinc": "2571-8",
+      "value": 220,
+      "unit": "mg/dL",
+      "date": "2026-04-10",
+      "reference_range": "<150",
+      "abnormal_flag": "H"
+    },
+    {
+      "id": "lab-009",
+      "name": "Creatinine",
+      "loinc": "2160-0",
+      "value": 0.95,
+      "unit": "mg/dL",
+      "date": "2026-04-10",
+      "reference_range": "0.7-1.3"
+    },
+    {
+      "id": "lab-010",
+      "name": "eGFR",
+      "loinc": "33914-3",
+      "value": 88,
+      "unit": "mL/min/1.73m2",
+      "date": "2026-04-10",
+      "reference_range": ">60"
+    },
+    {
+      "id": "lab-011",
+      "name": "TSH",
+      "loinc": "3016-3",
+      "value": 2.1,
+      "unit": "uIU/mL",
+      "date": "2026-04-10",
+      "reference_range": "0.4-4.0"
+    }
+  ],
+  "vital_signs": [
+    {
+      "id": "vital-001",
+      "name": "BMI",
+      "value": 34.0,
+      "unit": "kg/m2",
+      "date": "2026-04-10"
+    },
+    {
+      "id": "vital-002",
+      "name": "Weight",
+      "value": 237,
+      "unit": "lb",
+      "date": "2026-04-10"
+    },
+    {
+      "id": "vital-003",
+      "name": "Height",
+      "value": 70,
+      "unit": "in",
+      "date": "2026-04-10"
+    },
+    {
+      "id": "vital-004",
+      "name": "Blood pressure",
+      "value": "138/86",
+      "unit": "mmHg",
+      "date": "2026-04-10"
+    },
+    {
+      "id": "vital-005",
+      "name": "Heart rate",
+      "value": 78,
+      "unit": "bpm",
+      "date": "2026-04-10"
+    }
+  ],
+  "clinical_notes": [
+    {
+      "id": "note-001",
+      "author": "Dr. R. Chen, MD",
+      "specialty": "Endocrinology",
+      "date": "2025-07-15",
+      "type": "Progress note",
+      "format": "SOAP",
+      "text": "S: 54M w/ T2DM x 3 yr, obesity, HLD, HTN. Presents for f/u after labs. Reports adherence to metformin 1000 BID. Denies hypoglycemia, polyuria, polydipsia, blurred vision. No paresthesias. O: Wt 246 lb, BMI 35.3, BP 142/88, HR 80. Labs: A1c 9.2 (up from 8.4 ~6 mo ago). eGFR >60. A/P: 1) T2DM uncontrolled on metformin monotherapy x ~3 yr at maximally tolerated dose 1000 BID. Add glipizide 5 mg daily, titrate to 10 mg over 4 wks based on FBG response. Continue metformin 1000 BID. 2) Obesity. 3) HLD, on atorvastatin 20, at goal. 4) HTN, on lisinopril 10, controlled. RTC 5 mo for repeat A1c."
+    },
+    {
+      "id": "note-002",
+      "author": "Dr. R. Chen, MD",
+      "specialty": "Endocrinology",
+      "date": "2025-12-15",
+      "type": "Progress note",
+      "format": "SOAP",
+      "text": "S: 54M T2DM, obesity, presents 5-mo f/u on metformin 1000 BID + glipizide 10 daily. Reports adherence to both agents. No hypoglycemic episodes. Denies polyuria, polydipsia. O: Wt 244 lb (stable), BMI 35.0, BP 140/85, HR 76. Labs today: A1c 8.9 (down from 9.2 in Jul). A/P: 1) T2DM, partial response to dual oral therapy. A1c remains above target of 7.0. Continue current regimen. Recheck A1c in 4 mo. Will reassess for therapy escalation if A1c remains elevated. 2) Obesity. 3) HLD, continue atorvastatin. 4) HTN, continue lisinopril. RTC 4 mo."
+    },
+    {
+      "id": "note-003",
+      "author": "Dr. R. Chen, MD",
+      "specialty": "Endocrinology",
+      "date": "2026-04-10",
+      "type": "Progress note",
+      "format": "SOAP",
+      "text": "S: 54M w/ T2DM, obesity, HLD, HTN, presents for 9-mo f/u on metformin 1000 BID + glipizide 10 mg daily. Reports adherence to both agents x 9 mo. No hypoglycemic episodes. Denies polyuria, polydipsia, blurred vision, paresthesias. O: Wt 237 lb, BMI 34.0, BP 138/86, HR 78. Labs today: A1c 8.7 (was 9.2 in Jul 2025, 8.9 in Dec 2025) - modest improvement on dual therapy but remains above target of 7.0. eGFR 88, creatinine 0.95, TSH 2.1 (normal). Lipid panel: TC 195, HDL 38, LDL 122, TG 220. A/P: 1) T2DM uncontrolled on dual oral therapy x 9 mo. Patient has demonstrated inadequate response despite adherence to maximally tolerated metformin 1000 BID + glipizide 10 mg daily for 9 months. A1c trajectory 9.2 -> 8.9 -> 8.7 confirms inadequate response. Discussed escalation to GLP-1 receptor agonist. Plan: semaglutide (Ozempic) 1.0 mg subcutaneous weekly. No contraindications: no personal or FHx of medullary thyroid carcinoma or MEN2, no h/o pancreatitis, eGFR adequate. Pt agreeable. Will submit PA today. 2) Obesity, BMI 34. 3) HLD on atorvastatin 20 mg, LDL near goal. 4) HTN on lisinopril 10 mg, controlled. RTC 3 mo or sooner if PA approved and starting GLP-1."
+    }
+  ]
+}
