@@ -8,7 +8,11 @@ If you need to break a rule in this file, raise it in team chat first.
 
 ## ID scheme (locked)
 
-Every clinical fact in a chart, every coverage criterion in a policy, and every citation in the literature corpus carries a stable, prefixed, zero-padded ID. The Letter Drafter quotes these IDs as `source_id` on every claim it writes. The Verifier looks each one up.
+Every clinical fact in a chart, every coverage criterion in a policy, and every citation in the literature corpus carries a stable, prefixed ID. The Letter Drafter quotes these IDs as `source_id` on every claim it writes. The Verifier looks each one up.
+
+There are two ID styles, depending on what's being identified:
+
+**Numeric (chart facts and policy criteria) — zero-padded, monotonic, opaque.**
 
 | Prefix | Used for | Example |
 |---|---|---|
@@ -20,12 +24,24 @@ Every clinical fact in a chart, every coverage criterion in a policy, and every 
 | `note-{nnn}` | clinical note | `note-002` |
 | `enc-{nnn}` | encounter | `enc-001` |
 | `crit-{nnn}` | coverage criterion (in a policy) | `crit-004` |
-| `cite-{nnn}` | literature citation (in `citations.json`) | `cite-007` |
 
-Rules:
-- **Three-digit zero-padded**, monotonic per case (or per policy / per corpus).
-- **Never reused**, never renumbered. If a record is removed from a chart, its ID is retired — the next addition uses the next number.
-- IDs are **scoped to the file they live in**. `lab-001` in `flagship_t2dm.json` and `lab-001` in `case2_t2dm_clean.json` are unrelated. The case wrapper makes the namespace unambiguous.
+**Slug (citations only) — kebab-case, semantic.** Citations have natural human-meaningful identifiers (trial acronyms, guideline shortcodes, first-author/year). Using them lets the Letter Drafter write `(SUSTAIN 6, sustain-6)` in the appeal — which reads cleanly to a human reviewer — instead of an opaque `cite-004`.
+
+| Pattern | Used for | Examples |
+|---|---|---|
+| `{slug}` | literature citation (in `citations.json`) | `sustain-6`, `pioneer-6`, `ada-soc-2024-pharmacologic`, `drucker-2018-mechanism` |
+
+Suggested slug forms:
+- Trial: `{trial-name}-{number}` → `sustain-1`, `surpass-2`
+- Guideline: `{org}-{type}-{year}` → `ada-soc-2024-pharmacologic`, `aace-ccp-2022`
+- Review/meta: `{first-author}-{year}-{shorttype}` → `sattar-2021-meta`, `drucker-2018-mechanism`
+
+Rules (apply to both styles):
+- **Numeric IDs are three-digit zero-padded**, monotonic per case (or per policy).
+- **Slug IDs are kebab-case**, lowercase, ASCII only, no spaces or underscores.
+- **Never reused**, never renumbered. If a record is removed from a chart, its ID is retired — the next addition uses the next number. If a citation is removed, its slug is not reused.
+- Numeric IDs are **scoped to the file they live in**. `lab-001` in `flagship_t2dm.json` and `lab-001` in `case2_t2dm_clean.json` are unrelated. The case wrapper makes the namespace unambiguous.
+- Citation slugs are **globally unique within `citations.json`** — there is only one corpus.
 - The chart's own `pt-{nnn}` is the implicit case identifier for every other ID in that file.
 
 ---
