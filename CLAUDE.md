@@ -4,7 +4,7 @@ This file is the project context for Claude Code. Keep it short, current, and us
 
 ---
 
-## Project: Cleared (working title)
+## Project: Greenlight (working title)
 
 A multi-agent system that reads a denied prior authorization, the patient chart, and the payer's coverage policy, and generates a fully cited appeal letter ready to send. Built for LA Hacks 2026 — Catalyst for Care track.
 
@@ -77,17 +77,16 @@ cleared/
 │   ├── letter_drafter.py
 │   ├── verifier.py
 │   ├── orchestrator.py
-│   ├── shared/
-│   │   ├── models.py            # uAgents Model classes (request/response schemas)
-│   │   ├── llm.py               # Claude/ASI:One wrappers
-│   │   └── chat_protocol.py     # ASI:One chat protocol helpers
-│   └── requirements.txt
+│   └── shared/
+│       ├── models.py            # uAgents Model classes (request/response schemas)
+│       ├── llm.py               # Claude/ASI:One wrappers
+│       └── chat_protocol.py     # ASI:One chat protocol helpers
 ├── data/
 │   ├── synthetic_charts/        # 3-5 synthetic patient charts as JSON
 │   ├── policies/                # 2-3 real public payer policy PDFs
 │   ├── denial_letters/          # synthetic denials tied to charts
 │   └── citations.json           # curated PubMed/guideline corpus for MVP 1
-├── web/                         # Next.js app
+├── src/                         # Next.js app
 │   ├── app/
 │   ├── components/
 │   ├── lib/
@@ -111,9 +110,9 @@ cleared/
 
 **Citations.** Every factual claim the letter makes must carry a source ID that resolves to either (a) a span in the patient chart, (b) a span in the payer policy, or (c) a citation in `data/citations.json`. The Verifier enforces this. No exceptions.
 
-**Commits.** Conventional commits (`feat:`, `fix:`, `chore:`, `docs:`). Small commits, push often. The repo must be public and judgeable on Sunday morning.
-
 **Testing.** No formal test suite for the hackathon. Instead: each agent has a `__main__` block that runs it against a known fixture from `data/` and prints the result. If your agent's `python agents/foo.py` doesn't produce sane output, the agent is broken.
+
+**GIT.** DO NOT EVER COMMIT TO GITHUB. We will manage that ourselves.
 
 ---
 
