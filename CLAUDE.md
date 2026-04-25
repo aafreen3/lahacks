@@ -192,7 +192,15 @@ In priority order. Update with status as we lock each one in.
 
 Append-only. One line per decision. Keeps us from re-litigating things at hour 28.
 
-- _(empty — first entries go here)_
+- Unified `SourceSpan` type for both policy spans and chart pointers; discriminated by `source_type` field. Avoids duplicate types, simpler for UI hover resolution.                                            
+- `patient_summary` flows from ClinicalExtractor → LetterDrafter. Drafter shouldn't have to re-parse raw chart JSON just to write "54-year-old male with..."
+- Keep both `sections[]` and `full_letter` on LetterDraftResponse/AppealResponse. Sections for structured UI rendering, full_letter for copy/paste and PDF export. UI can ignore sections if it just wants the blob.
+- Keep `ungrounded_count` on VerifierResponse. One fewer client-side computation, and it's useful for dashboard summary stats without deserializing the full verdicts array.
+- Keep `policy_title` on PolicyReaderResponse. The letter and the citation panel both need to reference the policy by name.
+- Verifier checks against extracted spans, not raw documents. Cheaper, faster, and validates what the pipeline actually extracted. Acceptable tradeoff for a hackathon; a production system might re-read raw docs.
+- `llm.call()` is synchronous. Async wrapper added only if we hit a bottleneck. uAgents handlers work fine with sync calls.
+- Used an intermediate pure-pydantic model (`_ExtractionResult / _CriterionLLM`) for the LLM structured output, then converted to the uagents models in extract_criteria(). This avoids asking the LLM to fill in fields like span_id and source_type that are our responsibility, not the LLM's. The conversion is 5 lines and keeps the boundary clean.
+
 
 ---
 
