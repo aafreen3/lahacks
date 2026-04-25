@@ -98,9 +98,6 @@ if applicable), and relevant clinical history.  Example style:
 Return ONLY the summary paragraph, no JSON wrapping.\
 """
 
-# Max criteria per LLM batch — keeps output within 4096 token limit
-_BATCH_SIZE = 8
-
 
 def _format_criteria_for_prompt(criteria: list[CoverageCriterion]) -> str:
     """Format criteria as a simple numbered list for the LLM prompt.
@@ -171,9 +168,8 @@ def extract_evidence(
 ) -> ClinicalExtractorResponse:
     """Call Claude to map chart evidence to each coverage criterion.
 
-    Criteria are processed in batches of ``_BATCH_SIZE`` to stay within
-    the 4096-token output limit of ``llm.call()``.  The patient summary
-    is generated in a separate call.
+    Uses a single LLM call with max_tokens=8192 for the full evidence
+    extraction, plus a separate plain-text call for the patient summary.
 
     Parameters
     ----------
@@ -188,40 +184,30 @@ def extract_evidence(
         Evidence map + patient summary.
     """
     chart_json_str = json.dumps(chart, indent=2)
+    criteria_text = _format_criteria_for_prompt(criteria)
 
     patient = chart.get("patient", {})
     doc_title = (
         f"Patient Chart — {patient.get('name', 'Unknown')} ({patient.get('id', '')})"
     )
 
-    # ── Batch evidence extraction ─────────────────────────────
-    all_evidence: list[EvidenceItem] = []
-    span_counter = 0
+    # ── Evidence extraction (single call) ─────────────────────
+    user_prompt = (
+        f"--- COVERAGE CRITERIA ---\n{criteria_text}\n\n"
+        f"--- PATIENT CHART (FHIR-lite JSON) ---\n{chart_json_str}\n"
+        f"--- END CHART ---"
+    )
 
-    for i in range(0, len(criteria), _BATCH_SIZE):
-        batch = criteria[i : i + _BATCH_SIZE]
-        criteria_text = _format_criteria_for_prompt(batch)
+    result: _ExtractionResultLLM = llm_call(
+        system=_SYSTEM_PROMPT,
+        user=user_prompt,
+        response_model=_ExtractionResultLLM,
+        max_tokens=8192,
+    )
 
-        user_prompt = (
-            f"--- COVERAGE CRITERIA ---\n{criteria_text}\n\n"
-            f"--- PATIENT CHART (FHIR-lite JSON) ---\n{chart_json_str}\n"
-            f"--- END CHART ---"
-        )
-
-        # For batched calls, we don't need patient_summary in every batch
-        class _BatchResult(BaseModel):
-            evidence_items: list[_EvidenceItemLLM]
-
-        result: _BatchResult = llm_call(
-            system=_SYSTEM_PROMPT,
-            user=user_prompt,
-            response_model=_BatchResult,
-        )
-
-        batch_evidence, span_counter = _convert_llm_items(
-            result.evidence_items, doc_title, span_counter
-        )
-        all_evidence.extend(batch_evidence)
+    all_evidence, _ = _convert_llm_items(
+        result.evidence_items, doc_title, 0
+    )
 
     # ── Patient summary (separate call, plain text) ───────────
     patient_summary: str = llm_call(

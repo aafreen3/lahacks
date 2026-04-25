@@ -85,17 +85,19 @@ def _raw_call(
 
 
 @overload
-def call(system: str, user: str, response_model: None = None) -> str: ...
+def call(system: str, user: str, response_model: None = None, *, max_tokens: int = DEFAULT_MAX_TOKENS) -> str: ...
 
 
 @overload
-def call(system: str, user: str, response_model: type[T]) -> T: ...
+def call(system: str, user: str, response_model: type[T], *, max_tokens: int = DEFAULT_MAX_TOKENS) -> T: ...
 
 
 def call(
     system: str,
     user: str,
     response_model: type[T] | None = None,
+    *,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
 ) -> str | T:
     """Call Claude and return either raw text or a validated Pydantic model.
 
@@ -109,6 +111,10 @@ def call(
         If provided, Claude is prompted to return JSON matching this schema.
         The response is parsed and validated.  On failure, one retry is
         attempted with the validation error fed back to Claude.
+    max_tokens : int
+        Maximum tokens in the response.  Defaults to 4096.  Bump to 8192
+        for long structured outputs (e.g. clinical extraction over many
+        criteria).
 
     Returns
     -------
@@ -122,11 +128,11 @@ def call(
         If the response still fails validation after one retry.
     """
     if response_model is None:
-        return _raw_call(system, user)
+        return _raw_call(system, user, max_tokens=max_tokens)
 
     # -- structured output path --
     json_system = _build_json_system_prompt(system, response_model)
-    raw = _raw_call(json_system, user)
+    raw = _raw_call(json_system, user, max_tokens=max_tokens)
 
     try:
         cleaned = _extract_json(raw)
@@ -138,7 +144,7 @@ def call(
             f"Your previous response was invalid:\n{first_err}\n\n"
             "Please try again. Respond with ONLY valid JSON."
         )
-        raw_retry = _raw_call(json_system, retry_user)
+        raw_retry = _raw_call(json_system, retry_user, max_tokens=max_tokens)
         cleaned_retry = _extract_json(raw_retry)
         return response_model.model_validate_json(cleaned_retry)
 

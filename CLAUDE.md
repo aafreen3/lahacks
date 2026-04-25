@@ -200,6 +200,8 @@ Append-only. One line per decision. Keeps us from re-litigating things at hour 2
 - Verifier checks against extracted spans, not raw documents. Cheaper, faster, and validates what the pipeline actually extracted. Acceptable tradeoff for a hackathon; a production system might re-read raw docs.
 - `llm.call()` is synchronous. Async wrapper added only if we hit a bottleneck. uAgents handlers work fine with sync calls.
 - Used an intermediate pure-pydantic model (`_ExtractionResult / _CriterionLLM`) for the LLM structured output, then converted to the uagents models in extract_criteria(). This avoids asking the LLM to fill in fields like span_id and source_type that are our responsibility, not the LLM's. The conversion is 5 lines and keeps the boundary clean.
+- EvidenceItem is one-span-per-item; multiple EvidenceItems may share a criterion_id when a criterion has multiple supporting chart spans. Consumers (Verifier, UI) must iterate, not key-lookup.
+- `llm.call()` accepts `max_tokens` override (default 4096). Long structured outputs should bump to 8192.
 
 
 ---
