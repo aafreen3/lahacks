@@ -1,1 +1,134 @@
-[]
+[
+  {
+    "id": "sustain-1",
+    "pubmed_id": "28110911",
+    "title": "Efficacy and safety of once-weekly semaglutide monotherapy versus placebo in patients with type 2 diabetes (SUSTAIN 1): a double-blind, randomised, placebo-controlled, parallel-group, multinational, multicentre phase 3a trial",
+    "authors": "Sorli C, Harashima SI, Tsoukas GM, et al.",
+    "year": 2017,
+    "journal": "Lancet Diabetes Endocrinol. 2017 Apr;5(4):251-260.",
+    "abstract": "BACKGROUND: Semaglutide is a glucagon-like peptide-1 (GLP-1) analogue in phase 3 development for type 2 diabetes. We assessed the efficacy, safety, and tolerability of semaglutide monotherapy compared with placebo in treatment-naive patients with type 2 diabetes who had insufficient glycaemic control with diet and exercise alone. METHODS: Double-blind, randomised, placebo-controlled phase 3a trial (SUSTAIN 1) at 72 sites in 8 countries. 388 treatment-naive patients with baseline HbA1c 7.0-10.0% were randomised to once-weekly subcutaneous semaglutide 0.5 mg, 1.0 mg, or volume-matched placebo for 30 weeks. FINDINGS: At week 30, HbA1c decreased by 1.45% with semaglutide 0.5 mg and 1.55% with 1.0 mg (estimated treatment differences vs placebo -1.43% and -1.53%; p<0.0001 for both); placebo showed no significant change. Bodyweight decreased by 3.73 kg and 4.53 kg vs 0.98 kg with placebo. Most adverse events were mild or moderate; gastrointestinal events (nausea, diarrhoea) were most common in semaglutide groups. INTERPRETATION: Semaglutide significantly improved HbA1c and bodyweight versus placebo with a safety profile consistent with other GLP-1 receptor agonists.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28110911/",
+    "relevant_for": ["type_2_diabetes", "semaglutide", "glp1_class", "rct"]
+  },
+  {
+    "id": "sustain-2",
+    "pubmed_id": "28385659",
+    "title": "Efficacy and safety of once-weekly semaglutide versus once-daily sitagliptin as an add-on to metformin, thiazolidinediones, or both, in patients with type 2 diabetes (SUSTAIN 2): a 56-week, double-blind, phase 3a, randomised trial",
+    "authors": "Ahrén B, Masmiquel L, Kumar H, et al.",
+    "year": 2017,
+    "journal": "Lancet Diabetes Endocrinol. 2017 May;5(5):341-354.",
+    "abstract": "BACKGROUND: We assessed the efficacy and safety of once-weekly semaglutide versus the DPP-4 inhibitor sitagliptin in patients with type 2 diabetes inadequately controlled on metformin, thiazolidinediones, or both. METHODS: 56-week, phase 3a, randomised, double-blind, double-dummy, active-controlled trial at 128 sites in 18 countries. 1231 patients with HbA1c 7.0-10.5% were randomised to subcutaneous semaglutide 0.5 mg or 1.0 mg once weekly, or oral sitagliptin 100 mg once daily. FINDINGS: At week 56, HbA1c was reduced by 1.3% (semaglutide 0.5 mg), 1.6% (semaglutide 1.0 mg), and 0.5% (sitagliptin); estimated treatment differences vs sitagliptin were -0.77% and -1.06% (p<0.0001 for non-inferiority and superiority for both semaglutide doses). Bodyweight reductions were 4.3 kg, 6.1 kg, and 1.9 kg respectively. Gastrointestinal adverse events (nausea, diarrhoea) were more frequent in semaglutide groups. INTERPRETATION: Once-weekly semaglutide was superior to sitagliptin at improving glycaemic control and reducing bodyweight in T2D patients on metformin or thiazolidinediones, with safety comparable to other GLP-1 receptor agonists.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28385659/",
+    "relevant_for": ["type_2_diabetes", "semaglutide", "glp1_class", "rct"]
+  },
+  {
+    "id": "sustain-3",
+    "pubmed_id": "29246950",
+    "title": "Efficacy and Safety of Once-Weekly Semaglutide Versus Exenatide ER in Subjects With Type 2 Diabetes (SUSTAIN 3): A 56-Week, Open-Label, Randomized Clinical Trial",
+    "authors": "Ahmann AJ, Capehorn M, Charpentier G, et al.",
+    "year": 2018,
+    "journal": "Diabetes Care. 2018 Feb;41(2):258-266.",
+    "abstract": "OBJECTIVE: To compare the efficacy and safety of once-weekly semaglutide 1.0 mg s.c. with exenatide extended release (ER) 2.0 mg s.c. in subjects with type 2 diabetes. RESEARCH DESIGN AND METHODS: Phase 3a, open-label, parallel-group, randomized controlled trial; 813 subjects taking oral antidiabetic drugs were randomised 1:1 to semaglutide 1.0 mg or exenatide ER 2.0 mg for 56 weeks. RESULTS: Mean HbA1c (8.3% at baseline) was reduced by 1.5% with semaglutide and 0.9% with exenatide ER (estimated treatment difference -0.62%, 95% CI -0.80 to -0.44; p<0.0001 for non-inferiority and superiority). Mean body weight (95.8 kg at baseline) was reduced by 5.6 kg with semaglutide and 1.9 kg with exenatide ER. 67% of semaglutide-treated subjects achieved HbA1c <7.0% vs 40% with exenatide ER. Gastrointestinal adverse events were more common with semaglutide; injection-site reactions were more common with exenatide ER. CONCLUSIONS: Semaglutide 1.0 mg was superior to exenatide ER 2.0 mg in improving glycemic control and reducing body weight after 56 weeks.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29246950/",
+    "relevant_for": ["type_2_diabetes", "semaglutide", "glp1_class", "rct"]
+  },
+  {
+    "id": "sustain-6",
+    "pubmed_id": "27633186",
+    "title": "Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes",
+    "authors": "Marso SP, Bain SC, Consoli A, et al. (SUSTAIN-6 Investigators)",
+    "year": 2016,
+    "journal": "N Engl J Med. 2016 Nov 10;375(19):1834-1844.",
+    "abstract": "BACKGROUND: Regulatory guidance specifies the need to establish cardiovascular safety of new diabetes therapies in patients with type 2 diabetes. The cardiovascular effects of semaglutide, a GLP-1 analogue with an extended half-life of approximately 1 week, in type 2 diabetes are unknown. METHODS: We randomly assigned 3297 patients with type 2 diabetes on a standard-care regimen to receive once-weekly semaglutide (0.5 mg or 1.0 mg) or placebo for 104 weeks. The primary composite outcome was first occurrence of cardiovascular death, nonfatal myocardial infarction, or nonfatal stroke. RESULTS: At baseline, 83.0% had established cardiovascular disease, chronic kidney disease, or both. The primary outcome occurred in 6.6% of the semaglutide group vs 8.9% of the placebo group (HR 0.74; 95% CI 0.58 to 0.95; P<0.001 for noninferiority). Nonfatal stroke occurred in 1.6% vs 2.7% (HR 0.61; 95% CI 0.38 to 0.99; P=0.04). Rates of new or worsening nephropathy were lower in the semaglutide group; rates of retinopathy complications were significantly higher (HR 1.76; 95% CI 1.11 to 2.78; P=0.02). CONCLUSIONS: In patients with type 2 diabetes at high cardiovascular risk, the rate of cardiovascular death, nonfatal MI, or nonfatal stroke was significantly lower with semaglutide than placebo, confirming noninferiority.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27633186/",
+    "relevant_for": ["type_2_diabetes", "semaglutide", "glp1_class", "ascvd", "cardiovascular_risk", "ckd", "rct"]
+  },
+  {
+    "id": "sustain-7",
+    "pubmed_id": "29397376",
+    "title": "Semaglutide versus dulaglutide once weekly in patients with type 2 diabetes (SUSTAIN 7): a randomised, open-label, phase 3b trial",
+    "authors": "Pratley RE, Aroda VR, Lingvay I, et al.",
+    "year": 2018,
+    "journal": "Lancet Diabetes Endocrinol. 2018 Apr;6(4):275-286.",
+    "abstract": "BACKGROUND: GLP-1 receptor agonists differ in structure, pharmacokinetic profile, and clinical effects. We compared semaglutide with dulaglutide head-to-head in inadequately controlled type 2 diabetes. METHODS: Open-label, parallel-group phase 3b trial enrolling 1201 patients across 194 sites in 16 countries. Participants on metformin monotherapy with HbA1c 7.0-10.5% were randomised to weekly subcutaneous semaglutide 0.5 mg, dulaglutide 0.75 mg, semaglutide 1.0 mg, or dulaglutide 1.5 mg. Primary endpoints were change in HbA1c and bodyweight at week 40. FINDINGS: HbA1c was reduced by 1.5 percentage points with semaglutide 0.5 mg vs 1.1 with dulaglutide 0.75 mg, and by 1.8 with semaglutide 1.0 mg vs 1.4 with dulaglutide 1.5 mg. Bodyweight reductions also favoured semaglutide at both doses. Gastrointestinal disorders were the most common adverse events across all groups. INTERPRETATION: Semaglutide was superior to dulaglutide at both dose comparisons for improving glycaemic control and reducing bodyweight, with comparable safety profiles.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29397376/",
+    "relevant_for": ["type_2_diabetes", "semaglutide", "dulaglutide", "glp1_class", "rct"]
+  },
+  {
+    "id": "pioneer-6",
+    "pubmed_id": "31185157",
+    "title": "Oral Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes",
+    "authors": "Husain M, Birkenfeld AL, Donsmark M, et al. (PIONEER 6 Investigators)",
+    "year": 2019,
+    "journal": "N Engl J Med. 2019 Aug 29;381(9):841-851.",
+    "abstract": "BACKGROUND: Establishing cardiovascular safety of new therapies for type 2 diabetes is important. Safety data are available for subcutaneous semaglutide but were needed for oral semaglutide. METHODS: Event-driven, randomised, double-blind, placebo-controlled trial of once-daily oral semaglutide in patients at high cardiovascular risk (age >=50 with established CV or chronic kidney disease, or age >=60 with CV risk factors only). Primary outcome was first occurrence of major adverse cardiovascular event (CV death, nonfatal MI, or nonfatal stroke). Trial designed to rule out 80% excess CV risk vs placebo. RESULTS: 3183 patients randomised; mean age 66; median time in trial 15.9 months. MACE occurred in 3.8% (semaglutide) vs 4.8% (placebo) (HR 0.79; 95% CI 0.57 to 1.11; P<0.001 for noninferiority). CV death: 0.9% vs 1.9% (HR 0.49; 95% CI 0.27 to 0.92). All-cause mortality: 1.4% vs 2.8% (HR 0.51; 95% CI 0.31 to 0.84). GI adverse events leading to discontinuation were more common with oral semaglutide. CONCLUSIONS: The cardiovascular risk profile of oral semaglutide was not inferior to that of placebo.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31185157/",
+    "relevant_for": ["type_2_diabetes", "semaglutide", "glp1_class", "ascvd", "cardiovascular_risk", "ckd", "rct"]
+  },
+  {
+    "id": "surpass-2",
+    "pubmed_id": "34170647",
+    "title": "Tirzepatide versus Semaglutide Once Weekly in Patients with Type 2 Diabetes",
+    "authors": "Frias JP, Davies MJ, Rosenstock J, et al. (SURPASS-2 Investigators)",
+    "year": 2021,
+    "journal": "N Engl J Med. 2021 Aug 5;385(6):503-515.",
+    "abstract": "BACKGROUND: Tirzepatide is a dual GIP and GLP-1 receptor agonist under development for type 2 diabetes; its efficacy versus semaglutide was unknown. METHODS: Open-label, 40-week phase 3 trial randomly assigning 1879 patients on metformin to once-weekly tirzepatide (5, 10, or 15 mg) or once-weekly semaglutide 1 mg. Primary endpoint: change in HbA1c from baseline to 40 weeks. RESULTS: HbA1c reductions favoured tirzepatide across all doses (-2.01 to -2.30 percentage points vs -1.86 with semaglutide). Bodyweight reductions also favoured tirzepatide (-1.9 to -5.5 kg additional vs semaglutide). Gastrointestinal adverse events predominated in both groups; hypoglycaemia rates were similar. Serious adverse events: 5-7% (tirzepatide) vs 3% (semaglutide). CONCLUSIONS: In type 2 diabetes, tirzepatide demonstrated noninferiority and superiority to semaglutide in HbA1c reduction over 40 weeks.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34170647/",
+    "relevant_for": ["type_2_diabetes", "tirzepatide", "semaglutide", "glp1_class", "rct"]
+  },
+  {
+    "id": "ada-soc-2024-pharmacologic",
+    "pubmed_id": "38078590",
+    "title": "9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2024",
+    "authors": "American Diabetes Association Professional Practice Committee",
+    "year": 2024,
+    "journal": "Diabetes Care. 2024 Jan 1;47(Suppl 1):S158-S178.",
+    "abstract": "The American Diabetes Association (ADA) Standards of Care in Diabetes includes the ADA's current clinical practice recommendations and is intended to provide the components of diabetes care, general treatment goals and guidelines, and tools to evaluate quality of care. This chapter (Section 9) covers pharmacologic approaches to glycemic treatment in adults with type 2 diabetes, including recommendations for first-line therapy, GLP-1 receptor agonists in patients with established or high risk of ASCVD, heart failure, or chronic kidney disease, and combination therapy strategies. Treatment selection is recommended to be guided by comorbidities, person-centered factors, and treatment goals.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38078590/",
+    "relevant_for": ["type_2_diabetes", "obesity", "ckd", "ascvd", "cardiovascular_risk", "glp1_class", "guideline"]
+  },
+  {
+    "id": "aace-ccp-2022",
+    "pubmed_id": "35963508",
+    "title": "American Association of Clinical Endocrinology Clinical Practice Guideline: Developing a Diabetes Mellitus Comprehensive Care Plan-2022 Update",
+    "authors": "Blonde L, Umpierrez GE, Reddy SS, et al.",
+    "year": 2022,
+    "journal": "Endocr Pract. 2022 Oct;28(10):923-1049.",
+    "abstract": "OBJECTIVE: To provide updated and new evidence-based recommendations for the comprehensive care of persons with diabetes mellitus to clinicians, diabetes-care teams, other health care professionals and stakeholders, and individuals with diabetes and their caregivers. METHODS: A task force conducted literature searches for papers published from January 1, 2015 through May 15, 2022 to update prior recommendations and develop new ones based on clinical evidence and established guideline development protocols. RESULTS: This guideline encompasses 170 recommendations across four sections addressing: screening and glycemic monitoring; comorbidities and complications; management of prediabetes and type 1/type 2 diabetes; and education covering infertility, nutritional supplements, social determinants, virtual care, cancer risk, depression, and vaccinations. CONCLUSIONS: This updated clinical practice guideline provides evidence-based recommendations to assist with person-centered, team-based clinical decision-making to improve the care of persons with diabetes mellitus. Note: this is the guideline cited by the UnitedHealthcare GLP-1 PA policy (Program 2025 P 1332-7) as a reference standard.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35963508/",
+    "relevant_for": ["type_2_diabetes", "obesity", "ckd", "ascvd", "cardiovascular_risk", "glp1_class", "guideline"]
+  },
+  {
+    "id": "aace-obesity-2025",
+    "pubmed_id": "40956256",
+    "title": "American Association of Clinical Endocrinology Consensus Statement: Algorithm for the Evaluation and Treatment of Adults with Obesity/Adiposity-Based Chronic Disease - 2025 Update",
+    "authors": "Nadolsky K, Garvey WT, Agarwal M, et al.",
+    "year": 2025,
+    "journal": "Endocr Pract. 2025 Nov;31(11):1351-1394.",
+    "abstract": "OBJECTIVE: This 2025 consensus statement provides evidence-based visual guidance in graphic algorithms and a summary of evidence to help clinicians and patients make informed treatment decisions for obesity and adiposity-based chronic disease (ABCD). METHODS: AACE convened a task force to revise the 2016 obesity management algorithm, excluding surgical interventions and pediatric care. RESULTS: The updated guidance comprises 11 sections addressing person-centered management principles, screening and diagnosis procedures, individualized treatment planning, medication hierarchies for complication management, behavioral therapy approaches, and FDA-approved pharmacologic options. CONCLUSIONS: The statement emphasizes that obesity is a complex, chronic disease that necessitates long-term treatment and care. Rather than focusing solely on weight reduction and BMI targets, the approach prioritises optimising health through complication-centric interventions, individualised treatment intensity, reducing weight-related bias and stigma, and implementing a biopsychosocial chronic-care model.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40956256/",
+    "relevant_for": ["obesity", "type_2_diabetes", "glp1_class", "guideline"]
+  },
+  {
+    "id": "drucker-2018-mechanism",
+    "pubmed_id": "29617641",
+    "title": "Mechanisms of Action and Therapeutic Application of Glucagon-like Peptide-1",
+    "authors": "Drucker DJ.",
+    "year": 2018,
+    "journal": "Cell Metab. 2018 Apr 3;27(4):740-756.",
+    "abstract": "Glucagon-like peptide-1 (GLP-1) released from gut enteroendocrine cells controls meal-related glycemic excursions through augmentation of insulin and inhibition of glucagon secretion. GLP-1 also suppresses gastric emptying and food intake, optimising nutrient processing while reducing weight accumulation. This review examines the signalling pathways activated by natural and therapeutic GLP-1, emphasising the receptor-positive cell populations and their roles in metabolic and cardiovascular outcomes. Additional discussion covers GLP-1's involvement in post-bariatric surgery benefits, pancreatic islet regulation, hunger control, immune responses, and cardiovascular health. Recent therapeutic advances aim to improve safety and efficacy through orally bioavailable agonists, allosteric modulators, and unimolecular multi-agonists, all targeting the GLP-1 receptor for managing metabolic conditions. The author identifies key knowledge gaps and upcoming directions for refining GLP-1 receptor-based treatments.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29617641/",
+    "relevant_for": ["glp1_class", "semaglutide", "type_2_diabetes", "obesity", "mechanism_review"]
+  },
+  {
+    "id": "sattar-2021-meta",
+    "pubmed_id": "34425083",
+    "title": "Cardiovascular, mortality, and kidney outcomes with GLP-1 receptor agonists in patients with type 2 diabetes: a systematic review and meta-analysis of randomised trials",
+    "authors": "Sattar N, Lee MMY, Kristensen SL, et al.",
+    "year": 2021,
+    "journal": "Lancet Diabetes Endocrinol. 2021 Oct;9(10):653-662.",
+    "abstract": "BACKGROUND: GLP-1 receptor agonists reduce major adverse cardiovascular events (MACE) in patients with type 2 diabetes; however, uncertainty regarding kidney outcomes persisted and whether benefits extend to exendin-4-based GLP-1 receptor agonists remained uncertain. METHODS: Meta-analysis of randomised placebo-controlled trials testing GLP-1 receptor agonists in T2D, restricted to trials with more than 500 participants and primary cardiovascular outcomes. FINDINGS: GLP-1 receptor agonists reduced MACE by 14% (HR 0.86, 95% CI 0.80-0.93; p<0.0001), all-cause mortality by 12% (HR 0.88, 95% CI 0.82-0.94; p=0.0001), hospital admission for heart failure by 11%, and the composite kidney outcome by 21%. INTERPRETATION: GLP-1 receptor agonists, regardless of structural homology, reduced the risk of individual MACE components, all-cause mortality, hospital admission for heart failure, and worsening kidney function in patients with type 2 diabetes.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34425083/",
+    "relevant_for": ["type_2_diabetes", "glp1_class", "ascvd", "cardiovascular_risk", "ckd", "meta_analysis"]
+  }
+]
