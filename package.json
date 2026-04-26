@@ -1,5 +1,5 @@
 {
-  "name": "priorauth",
+  "name": "greenlight",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,11 +10,20 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.91.1",
+    "@radix-ui/react-avatar": "^1.1.2",
+    "@radix-ui/react-dialog": "^1.1.4",
+    "@radix-ui/react-label": "^2.1.1",
+    "@radix-ui/react-select": "^2.1.4",
+    "@radix-ui/react-slot": "^1.1.1",
+    "@radix-ui/react-tabs": "^1.1.2",
+    "@radix-ui/react-tooltip": "^1.1.6",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
-    "lucide-react": "^1.11.0",
+    "lucide-react": "^0.471.0",
     "mongodb": "^7.2.0",
     "next": "16.2.4",
+    "next-themes": "^0.4.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "tailwind-merge": "^3.5.0"
