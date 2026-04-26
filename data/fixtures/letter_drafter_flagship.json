@@ -1,0 +1,238 @@
+{
+  "sections": [
+    {
+      "heading": "Header",
+      "body": "April 10, 2026\n\nMedical Director\nAetna Better Health\n[Address on File]\n\nRE: Formal First-Level Appeal \u2014 Prior Authorization Denial\nMember ID: ABH-M-00472913\nDenial Reference: ABHCP-GLP1-SEM-2024 (version 2024.01)\nPrescriber NPI: 1234567890\nTreatment Under Appeal: Semaglutide (Ozempic) 1.0 mg subcutaneous injection, once weekly"
+    },
+    {
+      "heading": "Opening",
+      "body": "Dear Medical Director,\n\nI write on behalf of member ABH-M-00472913 to formally appeal the denial issued under Aetna Better Health Coverage Policy/Guideline ABHCP-GLP1-SEM-2024 for semaglutide (Ozempic) 1.0 mg weekly, submitted April 10, 2026. The denial cited two deficiencies: (1) absence of accompanying laboratory documentation substantiating an HbA1c \u2265 6.5% (Criterion crit_04), and (2) absence of objective clinical evidence demonstrating inadequate response to metformin (Criterion crit_08). As detailed below, the complete medical record contains contemporaneous laboratory results and provider chart notes that satisfy both cited criteria. Furthermore, even if crit_08 were not satisfied, the record independently satisfies the alternative clinical-condition pathway under Criterion crit_09 \u2014 combination therapy required with HbA1c \u2265 7.5% \u2014 a pathway the denial letter itself acknowledged was not addressed in the initial submission. We respectfully request full reversal of this denial."
+    },
+    {
+      "heading": "Clinical History",
+      "body": "The member is a 54-year-old male with type 2 diabetes mellitus for 3 years, obesity (BMI 34.0), hyperlipidemia, and hypertension presenting with inadequate glycemic control on dual oral antidiabetic therapy [chart_span_033, chart_span_034, chart_span_035, chart_span_036, chart_span_037, chart_span_042]. He is currently on metformin 1000 mg BID (started April 2022) and glipizide 10 mg daily (titrated to this dose over 4 weeks, started July 2025), with an A1c trajectory of 9.2% (July 2025) \u2192 8.9% (December 2025) \u2192 8.7% (April 2026), still above target of <7.0% [chart_span_001, chart_span_015, chart_span_007, chart_span_006, chart_span_005]. Most recent fasting glucose is 178 mg/dL [chart_span_011]. Additional medications include atorvastatin 20 mg daily for hyperlipidemia and lisinopril 10 mg daily for blood pressure control, with current blood pressure 138/86 mmHg [chart_span_040, chart_span_041, chart_span_045]. Renal function is preserved with an eGFR of 88 mL/min/1.73m\u00b2 [chart_span_020]. Given inadequate response to maximally tolerated dual oral agents despite documented adherence for 9 months, the patient has been counseled on and is agreeable to escalation with a GLP-1 receptor agonist (semaglutide 1.0 mg weekly), with prior authorization pending [chart_span_002, chart_span_013, chart_span_047]."
+    },
+    {
+      "heading": "Denial Refutation",
+      "body": "DENIAL REASON 1 \u2014 Criterion crit_04: No Accompanying Laboratory Report Substantiating HbA1c \u2265 6.5%\n\nThe denial states that while an A1c value was referenced in the prescriber's narrative, no accompanying dated laboratory result was submitted. This appeal includes three discrete, dated laboratory results from the electronic medical record, all of which independently satisfy the \u2265 6.5% threshold required under crit_04 [policy_crit_04]:\n\n\u2022 Hemoglobin A1c 9.2% \u2014 dated 2025-07-10 [chart_span_007]\n\u2022 Hemoglobin A1c 8.9% \u2014 dated 2025-12-15 [chart_span_006]\n\u2022 Hemoglobin A1c 8.7% \u2014 dated 2026-04-10 [chart_span_005]\n\nEach result is sourced from the laboratory section of the medical record and carries a contemporaneous date. The most recent value (8.7%, April 10, 2026) was also referenced in the treating provider's clinical note of the same date [chart_span_012]. The diagnosis of Type 2 diabetes mellitus without complications is additionally documented in the active problem list with an onset date of 2022-03-15 [chart_span_008, chart_span_034]. Any one of these three laboratory results independently satisfies the documentation requirement under crit_04. Criterion crit_04 is met.\n\n---\n\nDENIAL REASON 2 \u2014 Criterion crit_08: No Objective Evidence of Inadequate Response to Metformin\n\nThe denial asserts that the submitted records do not contain objective clinical evidence \u2014 such as provider chart notes, glucose logs, or structured therapeutic outcome assessments \u2014 demonstrating that glycemic targets have not been achieved despite an adequate metformin trial. The complete medical record directly contradicts this characterization on multiple grounds.\n\nFirst, the treating provider's clinical note explicitly states: \"T2DM uncontrolled on metformin monotherapy x ~3 yr at maximally tolerated dose 1000 BID\" [chart_span_014]. This constitutes an objective, provider-authored assessment of inadequate response to metformin at maximally tolerated dose, documented in the chart.\n\nSecond, a subsequent clinical note \u2014 corresponding to the most recent visit \u2014 states: \"T2DM uncontrolled on dual oral therapy x 9 mo. Patient has demonstrated inadequate response despite adherence to maximally tolerated metformin 1000 BID + glipizide 10 mg daily for 9 months. A1c trajectory 9.2 -> 8.9 -> 8.7 confirms inadequate response\" [chart_span_013]. This note provides precisely the type of structured therapeutic outcome assessment referenced in the denial as required but absent \u2014 it documents the course of therapy, the duration, the doses, the adherence, and the serial glycemic outcomes.\n\nThird, the serial laboratory HbA1c trajectory (9.2% \u2192 8.9% \u2192 8.7% over nine months of dual oral therapy) [chart_span_007, chart_span_006, chart_span_005] constitutes objective quantitative evidence that glycemic targets have not been achieved. The patient has remained above target throughout this period despite active therapy with metformin 1000 mg BID [chart_span_001, chart_span_038] and glipizide 10 mg daily [chart_span_015, chart_span_039], the latter titrated to its current dose over four weeks based on fasting blood glucose response [chart_span_039]. The most recent fasting glucose of 178 mg/dL further corroborates persistently uncontrolled glycemia [chart_span_011].\n\nFourth, the clinical note documents patient-reported adherence to both agents for nine months [chart_span_002], distinguishing inadequate response from non-adherence.\n\nTaken together, these records \u2014 provider narrative assessments, serial laboratory values, documented medication history, and adherence documentation \u2014 constitute the objective clinical evidence required under crit_08. Criterion crit_08 is met."
+    },
+    {
+      "heading": "Policy Compliance",
+      "body": "Beyond refuting the stated denial reasons, we demonstrate that the authorization request satisfies all applicable criteria for initial approval under ABHCP-GLP1-SEM-2024.\n\nCRITERION crit_04 (T2DM Diagnosis \u2014 HbA1c \u2265 6.5%) [policy_crit_04]: MET. Three dated HbA1c laboratory results \u2014 9.2% (2025-07-10) [chart_span_007], 8.9% (2025-12-15) [chart_span_006], and 8.7% (2026-04-10) [chart_span_005] \u2014 all exceed the 6.5% threshold. The problem list confirms an active diagnosis of Type 2 diabetes mellitus without complications, with onset 2022-03-15 [chart_span_034].\n\nCRITERION crit_08 (Inadequate Response to Metformin) [policy_crit_08]: MET, as detailed in the Denial Refutation section above. The chart contains explicit provider documentation of inadequate glycemic response to metformin at maximally tolerated dose over an extended period [chart_span_013, chart_span_014], corroborated by serial HbA1c values [chart_span_005, chart_span_006, chart_span_007] and an elevated fasting glucose [chart_span_011].\n\nCRITERION crit_09 (Alternative Clinical Condition \u2014 Combination Therapy Required AND HbA1c \u2265 7.5%) [policy_crit_09]: MET INDEPENDENTLY. As the denial letter itself acknowledged, crit_09 provides an independent pathway to satisfaction of the clinical condition requirement. The patient is currently on combination oral antidiabetic therapy \u2014 metformin 1000 mg BID [chart_span_017] plus glipizide 10 mg daily [chart_span_018] \u2014 and his most recent HbA1c is 8.7% [chart_span_016], which exceeds the 7.5% threshold specified by this criterion. Crit_09 is fully satisfied on the basis of the medical record alone, providing an independent, complete basis for approval even without reference to crit_08.\n\nEXCLUSION crit_19 (Type 1 Diabetes): NOT APPLICABLE. The member carries an active diagnosis of Type 2 diabetes mellitus without complications [chart_span_028]; no Type 1 diabetes diagnosis is documented.\n\nEXCLUSION crit_20 (Co-administration with Liraglutide-Containing Product): NOT APPLICABLE. The member's documented medications include metformin 1000 mg BID [chart_span_029], glipizide 10 mg daily [chart_span_030], atorvastatin 20 mg daily [chart_span_031], and lisinopril 10 mg daily [chart_span_032]. No liraglutide-containing product is present among the documented medications; co-administration is not at issue."
+    },
+    {
+      "heading": "Supporting Literature",
+      "body": "The proposed escalation to semaglutide 1.0 mg weekly is supported by the peer-reviewed literature provided herein.\n\nIn the SUSTAIN 2 trial, semaglutide 1.0 mg reduced HbA1c by 1.6% versus 0.5% with sitagliptin, with an estimated treatment difference of -1.06% (p<0.0001) at week 56 in patients with type 2 diabetes on background oral therapy [sustain-2]. This magnitude of HbA1c reduction is directly clinically relevant to a patient whose HbA1c remains at 8.7% on maximally tolerated dual oral therapy [chart_span_005, chart_span_013].\n\nThe 2024 ADA Standards of Care address pharmacologic approaches to glycemic treatment in adults with type 2 diabetes, including recommendations for GLP-1 receptor agonists in patients who have not achieved glycemic targets on oral agents [ada-soc-2024-pharmacologic].\n\nA systematic review and meta-analysis by Sattar et al. (2021) demonstrated that GLP-1 receptor agonists reduced major adverse cardiovascular events (MACE) by 14% (HR 0.86, 95% CI 0.80\u20130.93; p<0.0001) and all-cause mortality by 12% (HR 0.88, 95% CI 0.82\u20130.94; p=0.0001) in patients with type 2 diabetes [sattar-2021-meta]. This cardiometabolic risk profile is particularly salient for this patient, who carries active diagnoses of hypertension and hyperlipidemia [chart_span_037, chart_span_036] \u2014 established cardiovascular risk factors \u2014 in addition to uncontrolled diabetes."
+    },
+    {
+      "heading": "Closing",
+      "body": "On the basis of the foregoing, the submitted medical record fully satisfies the criteria cited in the denial \u2014 specifically crit_04, with three dated laboratory HbA1c results, and crit_08, with provider-authored documentation of inadequate glycemic response to maximally tolerated metformin \u2014 as well as the independent alternative pathway under crit_09. We respectfully request that Aetna Better Health reverse the denial and approve semaglutide (Ozempic) 1.0 mg subcutaneous injection weekly for member ABH-M-00472913 for the standard 12-month authorization period per crit_17 [policy_crit_17].\n\nWe are prepared to provide any additional documentation or to participate in a peer-to-peer review at the Medical Director's convenience. In the interest of timely patient care, we request a determination within the applicable regulatory timeframe. Should we not receive a response within 30 days, we will pursue all available appeal pathways.\n\nRespectfully submitted,"
+    },
+    {
+      "heading": "Signature Block",
+      "body": "R. Chen, MD\nNPI: 1234567890\nTreating Prescriber\n[Practice Name and Address on File]"
+    }
+  ],
+  "full_letter": "April 10, 2026\n\nMedical Director\nAetna Better Health\n[Address on File]\n\nRE: Formal First-Level Appeal \u2014 Prior Authorization Denial\nMember ID: ABH-M-00472913\nDenial Reference: ABHCP-GLP1-SEM-2024 (version 2024.01)\nPrescriber NPI: 1234567890\nTreatment Under Appeal: Semaglutide (Ozempic) 1.0 mg subcutaneous injection, once weekly\n\nDear Medical Director,\n\nI write on behalf of member ABH-M-00472913 to formally appeal the denial issued under Aetna Better Health Coverage Policy/Guideline ABHCP-GLP1-SEM-2024 for semaglutide (Ozempic) 1.0 mg weekly, submitted April 10, 2026. The denial cited two deficiencies: (1) absence of accompanying laboratory documentation substantiating an HbA1c \u2265 6.5% (Criterion crit_04), and (2) absence of objective clinical evidence demonstrating inadequate response to metformin (Criterion crit_08). As detailed below, the complete medical record contains contemporaneous laboratory results and provider chart notes that satisfy both cited criteria. Furthermore, even if crit_08 were not satisfied, the record independently satisfies the alternative clinical-condition pathway under Criterion crit_09 \u2014 combination therapy required with HbA1c \u2265 7.5% \u2014 a pathway the denial letter itself acknowledged was not addressed in the initial submission. We respectfully request full reversal of this denial.\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCLINICAL HISTORY\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nThe member is a 54-year-old male with type 2 diabetes mellitus for 3 years, obesity (BMI 34.0), hyperlipidemia, and hypertension presenting with inadequate glycemic control on dual oral antidiabetic therapy [chart_span_033, chart_span_034, chart_span_035, chart_span_036, chart_span_037, chart_span_042]. He is currently on metformin 1000 mg BID (started April 2022) and glipizide 10 mg daily (titrated to this dose over 4 weeks, started July 2025), with an A1c trajectory of 9.2% (July 2025) \u2192 8.9% (December 2025) \u2192 8.7% (April 2026), still above target of <7.0% [chart_span_001, chart_span_015, chart_span_007, chart_span_006, chart_span_005]. Most recent fasting glucose is 178 mg/dL [chart_span_011]. Additional medications include atorvastatin 20 mg daily for hyperlipidemia and lisinopril 10 mg daily for blood pressure control, with current blood pressure 138/86 mmHg [chart_span_040, chart_span_041, chart_span_045]. Renal function is preserved with an eGFR of 88 mL/min/1.73m\u00b2 [chart_span_020]. Given inadequate response to maximally tolerated dual oral agents despite documented adherence for 9 months, the patient has been counseled on and is agreeable to escalation with a GLP-1 receptor agonist (semaglutide 1.0 mg weekly), with prior authorization pending [chart_span_002, chart_span_013, chart_span_047].\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nDENIAL REFUTATION\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDENIAL REASON 1 \u2014 Criterion crit_04: No Accompanying Laboratory Report Substantiating HbA1c \u2265 6.5%\n\nThe denial states that while an A1c value was referenced in the prescriber's narrative, no accompanying dated laboratory result was submitted. This appeal includes three discrete, dated laboratory results from the electronic medical record, all of which independently satisfy the \u2265 6.5% threshold required under crit_04 [policy_crit_04]:\n\n  \u2022 Hemoglobin A1c 9.2% \u2014 dated 2025-07-10 [chart_span_007]\n  \u2022 Hemoglobin A1c 8.9% \u2014 dated 2025-12-15 [chart_span_006]\n  \u2022 Hemoglobin A1c 8.7% \u2014 dated 2026-04-10 [chart_span_005]\n\nEach result is sourced from the laboratory section of the medical record and carries a contemporaneous date. The most recent value (8.7%, April 10, 2026) was also referenced in the treating provider's clinical note of the same date [chart_span_012]. The diagnosis of Type 2 diabetes mellitus without complications is additionally documented in the active problem list with an onset date of 2022-03-15 [chart_span_008, chart_span_034]. Any one of these three laboratory results independently satisfies the documentation requirement under crit_04. Criterion crit_04 is met.\n\n---\n\nDENIAL REASON 2 \u2014 Criterion crit_08: No Objective Evidence of Inadequate Response to Metformin\n\nThe denial asserts that the submitted records do not contain objective clinical evidence \u2014 such as provider chart notes, glucose logs, or structured therapeutic outcome assessments \u2014 demonstrating that glycemic targets have not been achieved despite an adequate metformin trial. The complete medical record directly contradicts this characterization on multiple grounds.\n\nFirst, the treating provider's clinical note explicitly states: \"T2DM uncontrolled on metformin monotherapy x ~3 yr at maximally tolerated dose 1000 BID\" [chart_span_014]. This constitutes an objective, provider-authored assessment of inadequate response to metformin at maximally tolerated dose, documented in the chart.\n\nSecond, a subsequent clinical note \u2014 corresponding to the most recent visit \u2014 states: \"T2DM uncontrolled on dual oral therapy x 9 mo. Patient has demonstrated inadequate response despite adherence to maximally tolerated metformin 1000 BID + glipizide 10 mg daily for 9 months. A1c trajectory 9.2 -> 8.9 -> 8.7 confirms inadequate response\" [chart_span_013]. This note provides precisely the type of structured therapeutic outcome assessment referenced in the denial as required but absent \u2014 it documents the course of therapy, the duration, the doses, the adherence, and the serial glycemic outcomes.\n\nThird, the serial laboratory HbA1c trajectory (9.2% \u2192 8.9% \u2192 8.7% over nine months of dual oral therapy) [chart_span_007, chart_span_006, chart_span_005] constitutes objective quantitative evidence that glycemic targets have not been achieved. The patient has remained above target throughout this period despite active therapy with metformin 1000 mg BID [chart_span_001, chart_span_038] and glipizide 10 mg daily [chart_span_015, chart_span_039], the latter titrated to its current dose over four weeks based on fasting blood glucose response [chart_span_039]. The most recent fasting glucose of 178 mg/dL further corroborates persistently uncontrolled glycemia [chart_span_011].\n\nFourth, the clinical note documents patient-reported adherence to both agents for nine months [chart_span_002], distinguishing inadequate response from non-adherence.\n\nTaken together, these records \u2014 provider narrative assessments, serial laboratory values, documented medication history, and adherence documentation \u2014 constitute the objective clinical evidence required under crit_08. Criterion crit_08 is met.\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nPOLICY COMPLIANCE\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nBeyond refuting the stated denial reasons, we demonstrate that the authorization request satisfies all applicable criteria for initial approval under ABHCP-GLP1-SEM-2024.\n\nCRITERION crit_04 (T2DM Diagnosis \u2014 HbA1c \u2265 6.5%) [policy_crit_04]: MET. Three dated HbA1c laboratory results \u2014 9.2% (2025-07-10) [chart_span_007], 8.9% (2025-12-15) [chart_span_006], and 8.7% (2026-04-10) [chart_span_005] \u2014 all exceed the 6.5% threshold. The problem list confirms an active diagnosis of Type 2 diabetes mellitus without complications, with onset 2022-03-15 [chart_span_034].\n\nCRITERION crit_08 (Inadequate Response to Metformin) [policy_crit_08]: MET, as detailed in the Denial Refutation section above. The chart contains explicit provider documentation of inadequate glycemic response to metformin at maximally tolerated dose over an extended period [chart_span_013, chart_span_014], corroborated by serial HbA1c values [chart_span_005, chart_span_006, chart_span_007] and an elevated fasting glucose [chart_span_011].\n\nCRITERION crit_09 (Alternative Clinical Condition \u2014 Combination Therapy Required AND HbA1c \u2265 7.5%) [policy_crit_09]: MET INDEPENDENTLY. As the denial letter itself acknowledged, crit_09 provides an independent pathway to satisfaction of the clinical condition requirement. The patient is currently on combination oral antidiabetic therapy \u2014 metformin 1000 mg BID [chart_span_017] plus glipizide 10 mg daily [chart_span_018] \u2014 and his most recent HbA1c is 8.7% [chart_span_016], which exceeds the 7.5% threshold specified by this criterion. Crit_09 is fully satisfied on the basis of the medical record alone, providing an independent, complete basis for approval even without reference to crit_08.\n\nEXCLUSION crit_19 (Type 1 Diabetes): NOT APPLICABLE. The member carries an active diagnosis of Type 2 diabetes mellitus without complications [chart_span_028]; no Type 1 diabetes diagnosis is documented.\n\nEXCLUSION crit_20 (Co-administration with Liraglutide-Containing Product): NOT APPLICABLE. The member's documented medications include metformin 1000 mg BID [chart_span_029], glipizide 10 mg daily [chart_span_030], atorvastatin 20 mg daily [chart_span_031], and lisinopril 10 mg daily [chart_span_032]. No liraglutide-containing product is present among the documented medications; co-administration is not at issue.\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSUPPORTING LITERATURE\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nThe proposed escalation to semaglutide 1.0 mg weekly is supported by the peer-reviewed literature provided herein.\n\nIn the SUSTAIN 2 trial, semaglutide 1.0 mg reduced HbA1c by 1.6% versus 0.5% with sitagliptin, with an estimated treatment difference of -1.06% (p<0.0001) at week 56 in patients with type 2 diabetes on background oral therapy [sustain-2]. This magnitude of HbA1c reduction is directly clinically relevant to a patient whose HbA1c remains at 8.7% on maximally tolerated dual oral therapy [chart_span_005, chart_span_013].\n\nThe 2024 ADA Standards of Care address pharmacologic approaches to glycemic treatment in adults with type 2 diabetes, including recommendations for GLP-1 receptor agonists in patients who have not achieved glycemic targets on oral agents [ada-soc-2024-pharmacologic].\n\nA systematic review and meta-analysis by Sattar et al. (2021) demonstrated that GLP-1 receptor agonists reduced major adverse cardiovascular events (MACE) by 14% (HR 0.86, 95% CI 0.80\u20130.93; p<0.0001) and all-cause mortality by 12% (HR 0.88, 95% CI 0.82\u20130.94; p=0.0001) in patients with type 2 diabetes [sattar-2021-meta]. This cardiometabolic risk profile is particularly salient for this patient, who carries active diagnoses of hypertension and hyperlipidemia [chart_span_037, chart_span_036] \u2014 established cardiovascular risk factors \u2014 in addition to uncontrolled diabetes.\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nCLOSING\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nOn the basis of the foregoing, the submitted medical record fully satisfies the criteria cited in the denial \u2014 specifically crit_04, with three dated laboratory HbA1c results, and crit_08, with provider-authored documentation of inadequate glycemic response to maximally tolerated metformin \u2014 as well as the independent alternative pathway under crit_09. We respectfully request that Aetna Better Health reverse the denial and approve semaglutide (Ozempic) 1.0 mg subcutaneous injection weekly for member ABH-M-00472913 for the standard 12-month authorization period per crit_17 [policy_crit_17].\n\nWe are prepared to provide any additional documentation or to participate in a peer-to-peer review at the Medical Director's convenience. In the interest of timely patient care, we request a determination within the applicable regulatory timeframe. Should we not receive a response within 30 days, we will pursue all available appeal pathways.\n\nRespectfully submitted,\n\nR. Chen, MD\nNPI: 1234567890\nTreating Prescriber\n[Practice Name and Address on File]",
+  "claims": [
+    {
+      "claim_id": "claim_01",
+      "claim_text": "The member is a 54-year-old male with type 2 diabetes mellitus for 3 years, obesity (BMI 34.0), hyperlipidemia, and hypertension presenting with inadequate glycemic control on dual oral antidiabetic therapy.",
+      "source_ids": [
+        "chart_span_033",
+        "chart_span_034",
+        "chart_span_035",
+        "chart_span_036",
+        "chart_span_037",
+        "chart_span_042"
+      ]
+    },
+    {
+      "claim_id": "claim_02",
+      "claim_text": "He is currently on metformin 1000 mg BID (started April 2022) and glipizide 10 mg daily (titrated to this dose over 4 weeks, started July 2025), with an A1c trajectory of 9.2% (July 2025) \u2192 8.9% (December 2025) \u2192 8.7% (April 2026), still above target of <7.0%.",
+      "source_ids": [
+        "chart_span_001",
+        "chart_span_015",
+        "chart_span_007",
+        "chart_span_006",
+        "chart_span_005"
+      ]
+    },
+    {
+      "claim_id": "claim_03",
+      "claim_text": "Most recent fasting glucose is 178 mg/dL.",
+      "source_ids": [
+        "chart_span_011"
+      ]
+    },
+    {
+      "claim_id": "claim_04",
+      "claim_text": "Additional medications include atorvastatin 20 mg daily for hyperlipidemia and lisinopril 10 mg daily for blood pressure control, with current blood pressure 138/86 mmHg.",
+      "source_ids": [
+        "chart_span_040",
+        "chart_span_041",
+        "chart_span_045"
+      ]
+    },
+    {
+      "claim_id": "claim_05",
+      "claim_text": "Renal function is preserved with an eGFR of 88 mL/min/1.73m\u00b2.",
+      "source_ids": [
+        "chart_span_020"
+      ]
+    },
+    {
+      "claim_id": "claim_06",
+      "claim_text": "Given inadequate response to maximally tolerated dual oral agents despite documented adherence for 9 months, the patient has been counseled on and is agreeable to escalation with a GLP-1 receptor agonist (semaglutide 1.0 mg weekly), with prior authorization pending.",
+      "source_ids": [
+        "chart_span_002",
+        "chart_span_013",
+        "chart_span_047"
+      ]
+    },
+    {
+      "claim_id": "claim_07",
+      "claim_text": "Three discrete, dated laboratory results from the electronic medical record all independently satisfy the \u2265 6.5% threshold required under crit_04: Hemoglobin A1c 9.2% dated 2025-07-10, Hemoglobin A1c 8.9% dated 2025-12-15, and Hemoglobin A1c 8.7% dated 2026-04-10.",
+      "source_ids": [
+        "chart_span_007",
+        "chart_span_006",
+        "chart_span_005",
+        "policy_crit_04"
+      ]
+    },
+    {
+      "claim_id": "claim_08",
+      "claim_text": "The most recent HbA1c value (8.7%, April 10, 2026) was also referenced in the treating provider's clinical note of the same date.",
+      "source_ids": [
+        "chart_span_012"
+      ]
+    },
+    {
+      "claim_id": "claim_09",
+      "claim_text": "The diagnosis of Type 2 diabetes mellitus without complications is documented in the active problem list with an onset date of 2022-03-15.",
+      "source_ids": [
+        "chart_span_008",
+        "chart_span_034"
+      ]
+    },
+    {
+      "claim_id": "claim_10",
+      "claim_text": "The treating provider's clinical note explicitly states: \"T2DM uncontrolled on metformin monotherapy x ~3 yr at maximally tolerated dose 1000 BID.\"",
+      "source_ids": [
+        "chart_span_014"
+      ]
+    },
+    {
+      "claim_id": "claim_11",
+      "claim_text": "A subsequent clinical note states: \"T2DM uncontrolled on dual oral therapy x 9 mo. Patient has demonstrated inadequate response despite adherence to maximally tolerated metformin 1000 BID + glipizide 10 mg daily for 9 months. A1c trajectory 9.2 -> 8.9 -> 8.7 confirms inadequate response.\"",
+      "source_ids": [
+        "chart_span_013"
+      ]
+    },
+    {
+      "claim_id": "claim_12",
+      "claim_text": "The serial laboratory HbA1c trajectory (9.2% \u2192 8.9% \u2192 8.7% over nine months of dual oral therapy) constitutes objective quantitative evidence that glycemic targets have not been achieved.",
+      "source_ids": [
+        "chart_span_007",
+        "chart_span_006",
+        "chart_span_005"
+      ]
+    },
+    {
+      "claim_id": "claim_13",
+      "claim_text": "The patient has remained above target throughout this period despite active therapy with metformin 1000 mg BID and glipizide 10 mg daily, the latter titrated to its current dose over four weeks based on fasting blood glucose response.",
+      "source_ids": [
+        "chart_span_001",
+        "chart_span_038",
+        "chart_span_015",
+        "chart_span_039"
+      ]
+    },
+    {
+      "claim_id": "claim_14",
+      "claim_text": "The clinical note documents patient-reported adherence to both agents for nine months.",
+      "source_ids": [
+        "chart_span_002"
+      ]
+    },
+    {
+      "claim_id": "claim_15",
+      "claim_text": "The patient is currently on combination oral antidiabetic therapy \u2014 metformin 1000 mg BID plus glipizide 10 mg daily \u2014 and his most recent HbA1c is 8.7%, which exceeds the 7.5% threshold specified by criterion crit_09.",
+      "source_ids": [
+        "chart_span_017",
+        "chart_span_018",
+        "chart_span_016",
+        "policy_crit_09"
+      ]
+    },
+    {
+      "claim_id": "claim_16",
+      "claim_text": "The member carries an active diagnosis of Type 2 diabetes mellitus without complications; no Type 1 diabetes diagnosis is documented.",
+      "source_ids": [
+        "chart_span_028"
+      ]
+    },
+    {
+      "claim_id": "claim_17",
+      "claim_text": "The member's documented medications include metformin 1000 mg BID, glipizide 10 mg daily, atorvastatin 20 mg daily, and lisinopril 10 mg daily, and no liraglutide-containing product is present among the documented medications.",
+      "source_ids": [
+        "chart_span_029",
+        "chart_span_030",
+        "chart_span_031",
+        "chart_span_032"
+      ]
+    },
+    {
+      "claim_id": "claim_18",
+      "claim_text": "In the SUSTAIN 2 trial, semaglutide 1.0 mg reduced HbA1c by 1.6% versus 0.5% with sitagliptin, with an estimated treatment difference of -1.06% (p<0.0001) at week 56 in patients with type 2 diabetes on background oral therapy.",
+      "source_ids": [
+        "sustain-2"
+      ]
+    },
+    {
+      "claim_id": "claim_19",
+      "claim_text": "The patient's HbA1c remains at 8.7% on maximally tolerated dual oral therapy.",
+      "source_ids": [
+        "chart_span_005",
+        "chart_span_013"
+      ]
+    },
+    {
+      "claim_id": "claim_20",
+      "claim_text": "The 2024 ADA Standards of Care address pharmacologic approaches to glycemic treatment in adults with type 2 diabetes, including recommendations for GLP-1 receptor agonists in patients who have not achieved glycemic targets on oral agents.",
+      "source_ids": [
+        "ada-soc-2024-pharmacologic"
+      ]
+    },
+    {
+      "claim_id": "claim_21",
+      "claim_text": "A systematic review and meta-analysis by Sattar et al. (2021) demonstrated that GLP-1 receptor agonists reduced MACE by 14% (HR 0.86, 95% CI 0.80\u20130.93; p<0.0001) and all-cause mortality by 12% (HR 0.88, 95% CI 0.82\u20130.94; p=0.0001) in patients with type 2 diabetes.",
+      "source_ids": [
+        "sattar-2021-meta"
+      ]
+    },
+    {
+      "claim_id": "claim_22",
+      "claim_text": "This patient carries active diagnoses of hypertension and hyperlipidemia \u2014 established cardiovascular risk factors \u2014 in addition to uncontrolled diabetes.",
+      "source_ids": [
+        "chart_span_037",
+        "chart_span_036"
+      ]
+    },
+    {
+      "claim_id": "claim_23",
+      "claim_text": "We request approval of semaglutide (Ozempic) 1.0 mg subcutaneous injection weekly for member ABH-M-00472913 for the standard 12-month authorization period per crit_17.",
+      "source_ids": [
+        "policy_crit_17",
+        "chart_span_047"
+      ]
+    },
+    {
+      "claim_id": "claim_24",
+      "claim_text": "The plan documented in the clinical note is semaglutide (Ozempic) 1.0 mg subcutaneous weekly.",
+      "source_ids": [
+        "chart_span_047"
+      ]
+    }
+  ]
+}

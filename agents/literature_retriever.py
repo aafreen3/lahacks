@@ -119,6 +119,7 @@ def _build_query_plan(
         system=_SYSTEM_PROMPT,
         user=user_prompt,
         response_model=_QueryPlan,
+        model="claude-haiku-4-5-20251001",
     )
 
 

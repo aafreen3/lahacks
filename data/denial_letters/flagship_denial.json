@@ -15,18 +15,21 @@
     "specialty": "Endocrinology",
     "npi": "1234567890"
   },
-  "payer": "Acme Medicare Advantage",
-  "plan_name": "Acme MA HMO Standard",
-  "member_id": "ACME-MA-99887766",
-  "policy_id": "MA-GLP1-2024-03",
-  "policy_version": "2024.03",
+  "payer": "Aetna Better Health",
+  "plan_name": "Aetna Better Health Medicaid",
+  "member_id": "ABH-M-00472913",
+  "policy_id": "ABHCP-GLP1-SEM-2024",
+  "policy_version": "2024.01",
   "submission_date": "2026-04-10",
   "denial_date": "2026-04-22",
   "appeal_deadline": "2026-05-22",
   "appeal_level": "first-level",
   "decision": "denied",
-  "cited_criteria_unmet": ["crit-004"],
-  "denial_reason_text": "Coverage of semaglutide (Ozempic) 1.0 mg weekly is denied. Per plan policy MA-GLP1-2024-03, requests for GLP-1 receptor agonists for type 2 diabetes mellitus require documentation of inadequate response to at least two oral antihyperglycemic agents at maximally tolerated doses for a minimum of three months. The submitted documentation does not establish that this criterion has been met. Specifically, the medication list and clinical notes do not clearly document the duration of combination oral therapy or confirm that maximally tolerated doses were achieved.",
-  "appeal_instructions": "To appeal this determination, submit a written request with supporting clinical documentation to Acme Medicare Advantage Appeals Department by 2026-05-22. Include this denial reference number on all correspondence.",
-  "denial_reference_number": "ACME-DEN-2026-04-22-FLAGSHIP"
+  "cited_criteria_unmet": [
+    "crit_04",
+    "crit_08"
+  ],
+  "denial_reason_text": "After careful review of the prior authorization request submitted on April 10, 2026, by Dr. R. Chen, MD (NPI: 1234567890) on behalf of member ABH-M-00472913, Aetna Better Health has determined that the request for semaglutide (Ozempic) 1.0 mg subcutaneous injection weekly does not meet the coverage criteria set forth under Aetna Better Health Coverage Policy/Guideline ABHCP-GLP1-SEM-2024 (version 2024.01) and is therefore DENIED. Specifically, the submitted clinical documentation does not satisfy Criterion crit_04, which requires that a diagnosis of Type 2 diabetes mellitus be evidenced by a documented HbA1c value of 6.5% or greater, with supporting laboratory documentation provided in the authorization request. While a reference to an A1c value was noted in the prescriber's narrative, no accompanying laboratory report, dated result slip, or equivalent contemporaneous documentation was included in the submission to verify this finding in accordance with plan requirements. Additionally, the request does not satisfy Criterion crit_08, which requires that the patient demonstrate an inadequate therapeutic response to, intolerance of, or a clinical contraindication to metformin therapy. The submitted records indicate that the member is currently prescribed metformin 1000 mg twice daily; however, the documentation provided does not contain objective clinical evidence \u2014 such as provider chart notes, glucose logs, or structured therapeutic outcome assessments \u2014 demonstrating that glycemic targets have not been achieved despite an adequate trial of metformin at an optimized dose. Without such documentation, Aetna Better Health is unable to confirm that the threshold for inadequate response has been met as defined under the policy.\n\nThis determination was made based solely on the clinical information provided at the time of the request and in accordance with Aetna Better Health Coverage Policy/Guideline ABHCP-GLP1-SEM-2024. No inference is made regarding the member's overall clinical status or the medical judgment of the treating provider. Aetna Better Health acknowledges that alternative pathways to authorization exist under the policy, including Criterion crit_09, which permits approval when combination therapy is required and A1c is at or above 7.5%, and Criterion crit_10, which applies where an established cardiovascular disease diagnosis is present; however, these alternative criteria were not addressed or substantiated in the submitted documentation. The member and prescriber are encouraged to submit a first-level appeal with complete supporting documentation, including dated laboratory results confirming HbA1c, clinical chart notes documenting the course and outcomes of metformin therapy, and any other relevant clinical records that address the unmet criteria. This decision was reviewed and authorized by the Aetna Better Health Medical Director.",
+  "appeal_instructions": "You have the right to appeal this decision. To submit a first-level appeal, please send a written request along with any additional supporting clinical documentation \u2014 including laboratory results, chart notes, and treatment history \u2014 to Aetna Better Health Appeals and Grievances within thirty (30) calendar days of the date of this denial notice (appeal deadline: May 22, 2026). Appeals may be submitted by the member, the member's authorized representative, or the prescribing provider acting on the member's behalf. Written appeals should be mailed to: Aetna Better Health Appeals and Grievances, P.O. Box 81040, 5801 Postal Road, Cleveland, OH 44181, or faxed to 1-866-604-3268. Please reference denial reference number ABH-DEN-2026-041892 on all correspondence. If you require expedited review due to an urgent medical need, please indicate this clearly in your submission and include supporting clinical documentation justifying expedited processing. For questions regarding this determination or the appeals process, please contact Aetna Better Health Member Services at 1-800-600-4441 (TTY: 711), Monday through Friday, 8:00 AM to 6:00 PM local time.",
+  "denial_reference_number": "ABH-DEN-2026-041892"
 }

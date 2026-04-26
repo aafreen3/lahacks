@@ -202,7 +202,7 @@ Append-only. One line per decision. Keeps us from re-litigating things at hour 2
 - Used an intermediate pure-pydantic model (`_ExtractionResult / _CriterionLLM`) for the LLM structured output, then converted to the uagents models in extract_criteria(). This avoids asking the LLM to fill in fields like span_id and source_type that are our responsibility, not the LLM's. The conversion is 5 lines and keeps the boundary clean.
 - EvidenceItem is one-span-per-item; multiple EvidenceItems may share a criterion_id when a criterion has multiple supporting chart spans. Consumers (Verifier, UI) must iterate, not key-lookup.
 - `llm.call()` accepts `max_tokens` override (default 4096). Long structured outputs should bump to 8192.
-
+- Added `severity` field to ClaimVerdict (`"major"` / `"minor"` / `None`). Distinguishes blocking issues (fabricated numbers, non-existent citations) from soft warnings (paraphrase overreach). `all_grounded` remains the canonical ship/no-ship boolean.
 
 ---
 

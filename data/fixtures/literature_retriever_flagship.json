@@ -1,0 +1,25 @@
+{
+  "citations": [
+    {
+      "citation_id": "sustain-2",
+      "source_type": "pubmed",
+      "title": "Efficacy and safety of once-weekly semaglutide versus once-daily sitagliptin as an add-on to metformin, thiazolidinediones, or both, in patients with type 2 diabetes (SUSTAIN 2): a 56-week, double-blind, phase 3a, randomised trial",
+      "reference": "PMID:28385659 | Ahrén B, Masmiquel L, Kumar H, et al. Lancet Diabetes Endocrinol. 2017 May;5(5):341-354.",
+      "supporting_quote": "At week 56, HbA1c was reduced by 1.3% (semaglutide 0.5 mg), 1.6% (semaglutide 1.0 mg), and 0.5% (sitagliptin); estimated treatment differences vs sitagliptin were -0.77% and -1.06% (p<0.0001 for non-inferiority and superiority for both semaglutide doses). Bodyweight reductions were 4.3 kg, 6.1 kg, and 1.9 kg respectively."
+    },
+    {
+      "citation_id": "ada-soc-2024-pharmacologic",
+      "source_type": "guideline",
+      "title": "9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2024",
+      "reference": "PMID:38078590 | American Diabetes Association Professional Practice Committee Diabetes Care. 2024 Jan 1;47(Suppl 1):S158-S178.",
+      "supporting_quote": "This chapter covers pharmacologic approaches to glycemic treatment in adults with type 2 diabetes, including recommendations for first-line therapy, GLP-1 receptor agonists in patients with established or high risk of ASCVD, heart failure, or chronic kidney disease, and combination therapy strategies. Treatment selection is recommended to be guided by comorbidities, person-centered factors, and treatment goals."
+    },
+    {
+      "citation_id": "sattar-2021-meta",
+      "source_type": "pubmed",
+      "title": "Cardiovascular, mortality, and kidney outcomes with GLP-1 receptor agonists in patients with type 2 diabetes: a systematic review and meta-analysis of randomised trials",
+      "reference": "PMID:34425083 | Sattar N, Lee MMY, Kristensen SL, et al. Lancet Diabetes Endocrinol. 2021 Oct;9(10):653-662.",
+      "supporting_quote": "GLP-1 receptor agonists reduced MACE by 14% (HR 0.86, 95% CI 0.80-0.93; p<0.0001), all-cause mortality by 12% (HR 0.88, 95% CI 0.82-0.94; p=0.0001), hospital admission for heart failure by 11%, and the composite kidney outcome by 21%."
+    }
+  ]
+}

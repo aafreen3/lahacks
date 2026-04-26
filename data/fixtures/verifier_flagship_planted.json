@@ -1,0 +1,251 @@
+{
+  "verdicts": [
+    {
+      "claim_id": "claim_01",
+      "grounded": false,
+      "rationale": "The source text only confirms the T2DM diagnosis (E11.9). Age (54), sex (male), diagnosis date (March 2022), duration (~4 years), BMI (34.0), weight (237 lb), hyperlipidemia, and hypertension diagnoses with their dates are not present in the provided source text.",
+      "severity": "major",
+      "matched_span": null
+    },
+    {
+      "claim_id": "claim_02",
+      "grounded": false,
+      "rationale": "The source confirms metformin 1000 mg PO BID and glipizide 10 mg PO daily, and mentions atorvastatin and lisinopril in the reasoning text. However, atorvastatin 20 mg, lisinopril 10 mg, and glipizide's titration history (from 5 mg over 4 weeks, started July 2025) are not documented in the source evidence fields \u2014 they appear only inferentially or not at all.",
+      "severity": "major",
+      "matched_span": null
+    },
+    {
+      "claim_id": "claim_03",
+      "grounded": true,
+      "rationale": "The source text from clinical_notes[id=note-003] explicitly states 'Reports adherence to both agents x 9 mo.', directly supporting the claim.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_002",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Reports adherence to both agents x 9 mo.",
+        "location": "clinical_notes[id=note-003]"
+      }
+    },
+    {
+      "claim_id": "claim_04",
+      "grounded": true,
+      "rationale": "The source text explicitly states 'A1c: 9.2% (2025-07-10)' in lab_results[id=lab-001], directly supporting the claim.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_006",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "A1c: 9.2% (2025-07-10)",
+        "location": "lab_results[id=lab-001]"
+      }
+    },
+    {
+      "claim_id": "claim_05",
+      "grounded": true,
+      "rationale": "The source text explicitly states 'A1c: 8.9% (2025-12-15)' in lab_results[id=lab-002], directly supporting the claim.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_007",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "A1c: 8.9% (2025-12-15)",
+        "location": "lab_results[id=lab-002]"
+      }
+    },
+    {
+      "claim_id": "claim_06",
+      "grounded": true,
+      "rationale": "The source text explicitly states 'A1c: 8.7% (2026-04-10)' in lab_results[id=lab-003], directly supporting the claim.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_008",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "A1c: 8.7% (2026-04-10)",
+        "location": "lab_results[id=lab-003]"
+      }
+    },
+    {
+      "claim_id": "claim_07",
+      "grounded": true,
+      "rationale": "The source text explicitly states 'Fasting glucose: 178 mg/dL (2026-04-10)' in lab_results[id=lab-004], directly supporting the claim.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_011",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Fasting glucose: 178 mg/dL (2026-04-10)",
+        "location": "lab_results[id=lab-004]"
+      }
+    },
+    {
+      "claim_id": "claim_08",
+      "grounded": true,
+      "rationale": "The source text explicitly states 'eGFR: 88 mL/min/1.73m2 (2026-04-10)' in lab_results[id=lab-010], directly supporting the claim.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_017",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "eGFR: 88 mL/min/1.73m2 (2026-04-10)",
+        "location": "lab_results[id=lab-010]"
+      }
+    },
+    {
+      "claim_id": "claim_09",
+      "grounded": true,
+      "rationale": "The source text explicitly states 'Type 2 diabetes mellitus without complications (E11.9), active' in problem_list[id=prob-001], supporting that the T2DM diagnosis is affirmatively documented in the active problem list.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_025",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Type 2 diabetes mellitus without complications (E11.9), active",
+        "location": "problem_list[id=prob-001]"
+      }
+    },
+    {
+      "claim_id": "claim_10",
+      "grounded": true,
+      "rationale": "Both source entries confirm 'metformin 1000 mg PO BID, start_date 2022-04-01, status active', directly supporting the claim.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_001",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "metformin 1000 mg PO BID, start_date 2022-04-01, status active",
+        "location": "medications[id=med-001]"
+      }
+    },
+    {
+      "claim_id": "claim_11",
+      "grounded": false,
+      "rationale": "The source text states 'T2DM uncontrolled on metformin monotherapy x ~3 yr at maximally tolerated dose 1000 BID' with a tilde (~) indicating approximation, whereas the claim presents this as a direct verbatim quote using 'approximately 3 years' \u2014 but the claim uses exact quotation marks around text that includes 'approximately' where the source has '~'. More critically, the source says '~3 yr' and the claim quotes 'x approximately 3 years', which is a slight paraphrase presented as an exact quote.",
+      "severity": "minor",
+      "matched_span": null
+    },
+    {
+      "claim_id": "claim_12",
+      "grounded": false,
+      "rationale": "The source text supports the inadequate response and dual therapy for 9 months, but 'documented progressive weight loss of 15 pounds' is not present anywhere in the provided source text.",
+      "severity": "major",
+      "matched_span": null
+    },
+    {
+      "claim_id": "claim_13",
+      "grounded": false,
+      "rationale": "The source text confirms glipizide 10 mg PO daily as an active medication but does not specify that it was added in July 2025 or that it was added as a 'second oral agent'; the start date and framing are absent from the source.",
+      "severity": "major",
+      "matched_span": null
+    },
+    {
+      "claim_id": "claim_14",
+      "grounded": true,
+      "rationale": "The source text from clinical_notes[id=note-003] states 'T2DM uncontrolled on dual oral therapy x 9 mo.', which directly supports the claim that the patient is on dual oral antidiabetic combination therapy and remains uncontrolled.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_015",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "T2DM uncontrolled on dual oral therapy x 9 mo.",
+        "location": "clinical_notes[id=note-003]"
+      }
+    },
+    {
+      "claim_id": "claim_15",
+      "grounded": true,
+      "rationale": "The chart source confirms A1c 8.7% and the policy source explicitly states the threshold of '\u2265 7.5%' for the combination therapy criterion (crit_09), so both the value and the threshold are present in their respective sources.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_014",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "A1c: 8.7% (2026-04-10)",
+        "location": "lab_results[id=lab-003]"
+      }
+    },
+    {
+      "claim_id": "claim_16",
+      "grounded": true,
+      "rationale": "The source text confirms metformin and glipizide as active medications and the reasoning confirms no liraglutide-containing product is present; the policy criterion confirms the exclusion applies to co-administration with liraglutide-containing products.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_026",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "metformin 1000 mg PO BID",
+        "location": "medications[id=med-001]"
+      }
+    },
+    {
+      "claim_id": "claim_17",
+      "grounded": false,
+      "rationale": "The source confirms 'semaglutide (Ozempic) 1.0 mg subcutaneous weekly' as the requested dose, but the claim adds 'consistent with formulary dosing' \u2014 the policy only states 'Quantity level limits apply per formulary' without confirming that 1.0 mg weekly is consistent with formulary dosing.",
+      "severity": "minor",
+      "matched_span": null
+    },
+    {
+      "claim_id": "claim_18",
+      "grounded": false,
+      "rationale": "The source states semaglutide 1.0 mg reduced HbA1c by 1.6% (not 1.8% as claimed); the claim's figure of 1.8% is not supported by the source text.",
+      "severity": "major",
+      "matched_span": null
+    },
+    {
+      "claim_id": "claim_19",
+      "grounded": true,
+      "rationale": "The source quote explicitly states 'GLP-1 receptor agonists reduced MACE by 14% (HR 0.86, 95% CI 0.80-0.93; p<0.0001), all-cause mortality by 12% (HR 0.88, 95% CI 0.82-0.94; p=0.0001), hospital admission for heart failure by 11%', matching all numerical claims exactly.",
+      "severity": null,
+      "matched_span": null
+    },
+    {
+      "claim_id": "claim_20",
+      "grounded": false,
+      "rationale": "RESOLUTION_FAILED: source_id(s) not found in pipeline outputs: ['ada-soc-2024-cardiovascular']",
+      "severity": "major",
+      "matched_span": null
+    },
+    {
+      "claim_id": "claim_21",
+      "grounded": true,
+      "rationale": "The policy source explicitly states 'Approval period: 12 months for both initial authorization and renewal', directly supporting the claim.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "policy_crit_17",
+        "source_type": "policy",
+        "document_title": "Aetna Better Health Coverage Policy/Guideline \u2014 Liraglutide & Ozempic",
+        "text": "Approval period: 12 months for both initial authorization and renewal.",
+        "location": "Coverage criteria (Type 2 Diabetes), criterion 6"
+      }
+    },
+    {
+      "claim_id": "claim_22",
+      "grounded": true,
+      "rationale": "All three A1c values with their dates are confirmed in the chart sources, and the policy source explicitly states the threshold of '\u2265 6.5%' for crit_04, fully grounding the claim.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_006",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "A1c: 9.2% (2025-07-10)",
+        "location": "lab_results[id=lab-001]"
+      }
+    },
+    {
+      "claim_id": "claim_23",
+      "grounded": true,
+      "rationale": "The chart source confirms E11.9 (T2DM) as the active diagnosis with no T1DM present, and the policy source confirms the exclusion applies to Type 1 diabetes mellitus, supporting the conclusion that the exclusion does not apply.",
+      "severity": null,
+      "matched_span": {
+        "span_id": "chart_span_025",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Type 2 diabetes mellitus without complications (E11.9), active",
+        "location": "problem_list[id=prob-001]"
+      }
+    }
+  ],
+  "all_grounded": false,
+  "ungrounded_count": 8
+}
