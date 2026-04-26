@@ -19,7 +19,7 @@ export default function Home() {
   const selectedCase =
     MOCK_CASES.find((c) => c.id === selectedCaseId) ?? null;
 
-  const { state, run, reset } = usePipeline();
+  const { state, run, reset, error, mode } = usePipeline();
   const isRunning = state.status === "running";
   const hasRun = state.status !== "idle";
 
@@ -82,7 +82,16 @@ export default function Home() {
                   Reset
                 </button>
               )}
+              <span className="ml-auto text-[11px] text-fg-subtle uppercase tracking-wider">
+                {mode === "real" ? "Live agents" : "Mock pipeline"}
+              </span>
             </div>
+
+            {error && (
+              <div className="rounded-md border border-red/40 bg-red/10 px-3 py-2 text-[13px] text-red">
+                <strong>Pipeline error:</strong> {error}
+              </div>
+            )}
 
             <ActivityMonitor state={state} />
 

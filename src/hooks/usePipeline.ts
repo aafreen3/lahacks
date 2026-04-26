@@ -10,10 +10,20 @@ import {
   FLAGSHIP_LETTER_RESULT,
   makeInitialAgents,
 } from "@/mocks/pipelineRun";
+import { fetchRealAppeal, buildPipelineStateFromResponse } from "@/lib/realPipeline";
 
-// Default playback speed for the mock pipeline. 1.0 = realistic timing
-// (~38s total). 0.2 = dev-friendly (~7s total). Bump to 1.0 for demo recording.
-const SPEED = 0.2;
+// Set NEXT_PUBLIC_PIPELINE_MOCK=1 in .env.local to keep using the mock
+// (faster, no backend). Default is real — fetches /api/appeal which proxies
+// to the Python FastAPI bridge.
+const USE_MOCK = process.env.NEXT_PUBLIC_PIPELINE_MOCK === "1";
+
+// Mock playback speed. 1.0 = realistic ~38s. 0.2 = dev-friendly ~7s.
+const MOCK_SPEED = 0.2;
+
+// Real-pipeline reveal cadence: once the orchestrator returns, we stagger
+// agent rows into their final state for visual continuity (real takes 30-90s
+// in a single response, no per-agent progress to display live).
+const REAL_REVEAL_DELAY_MS = 220;
 
 const initialState: PipelineState = {
   status: "idle",
@@ -23,11 +33,24 @@ const initialState: PipelineState = {
   flaggedClaims: [],
 };
 
+function makeRunningAgents(): AgentRun[] {
+  // All five marked running so the UI shows spinners while waiting on the
+  // real backend (which doesn't expose per-agent progress events).
+  const startedAt = Date.now();
+  return AGENT_ORDER.map((name) => ({
+    name,
+    status: "running",
+    startedAt,
+    durationMs: null,
+    summary: null,
+  }));
+}
+
 export function usePipeline() {
   const [state, setState] = useState<PipelineState>(initialState);
+  const [error, setError] = useState<string | null>(null);
   const cancelledRef = useRef(false);
 
-  // Cleanup on unmount: prevent state writes after teardown.
   useEffect(() => {
     return () => {
       cancelledRef.current = true;
@@ -37,15 +60,13 @@ export function usePipeline() {
   const reset = useCallback(() => {
     cancelledRef.current = true;
     setState(initialState);
-    // Re-arm for the next run.
+    setError(null);
     setTimeout(() => {
       cancelledRef.current = false;
     }, 0);
   }, []);
 
-  const run = useCallback(async () => {
-    cancelledRef.current = false;
-
+  const runMock = useCallback(async () => {
     setState({
       status: "running",
       startedAt: Date.now(),
@@ -56,12 +77,10 @@ export function usePipeline() {
 
     for (let i = 0; i < AGENT_ORDER.length; i++) {
       if (cancelledRef.current) return;
-
       const name = AGENT_ORDER[i];
       const isVerifier = name === "Verifier";
       const startedAt = Date.now();
 
-      // Mark this agent as running.
       setState((s) => ({
         ...s,
         agents: s.agents.map((a, idx) =>
@@ -69,13 +88,8 @@ export function usePipeline() {
         ),
       }));
 
-      const realDuration = AGENT_DURATIONS_MS[name] * SPEED;
-      await sleep(realDuration);
-
+      await sleep(AGENT_DURATIONS_MS[name] * MOCK_SPEED);
       if (cancelledRef.current) return;
-
-      // Mark this agent as done (or flagged, for verifier in this mock).
-      const finalStatus: AgentRun["status"] = isVerifier ? "flagged" : "done";
 
       setState((s) => ({
         ...s,
@@ -83,7 +97,7 @@ export function usePipeline() {
           idx === i
             ? {
                 ...a,
-                status: finalStatus,
+                status: isVerifier ? "flagged" : "done",
                 durationMs: Date.now() - (a.startedAt ?? startedAt),
                 summary: AGENT_DONE_SUMMARY[name],
               }
@@ -92,17 +106,77 @@ export function usePipeline() {
       }));
     }
 
-    // After the last agent, populate letter + flagged claims, set final status.
     if (cancelledRef.current) return;
     setState((s) => ({
       ...s,
-      status: "failed", // verifier flagged → letter held
+      status: "failed",
       letter: FLAGSHIP_LETTER_RESULT,
       flaggedClaims: FLAGGED_CLAIMS,
     }));
   }, []);
 
-  return { state, run, reset };
+  const runReal = useCallback(async () => {
+    const startedAt = Date.now();
+
+    // Show all rows as running while we wait. The real orchestrator returns
+    // one response after 30-90s; no per-agent progress until we stream events.
+    setState({
+      status: "running",
+      startedAt,
+      agents: makeRunningAgents(),
+      letter: null,
+      flaggedClaims: [],
+    });
+
+    let final: PipelineState;
+    try {
+      const resp = await fetchRealAppeal();
+      if (cancelledRef.current) return;
+      final = buildPipelineStateFromResponse(resp, startedAt);
+    } catch (err) {
+      if (cancelledRef.current) return;
+      const msg = err instanceof Error ? err.message : String(err);
+      setError(msg);
+      setState((s) => ({
+        ...s,
+        status: "failed",
+        agents: s.agents.map((a) => ({
+          ...a,
+          status: "failed",
+          summary: "request failed",
+        })),
+      }));
+      return;
+    }
+
+    // Stagger the reveal: walk each agent into its final state for some
+    // visual continuity instead of a single jarring snap.
+    for (let i = 0; i < final.agents.length; i++) {
+      if (cancelledRef.current) return;
+      await sleep(REAL_REVEAL_DELAY_MS);
+      setState((s) => ({
+        ...s,
+        agents: s.agents.map((a, idx) => (idx <= i ? final.agents[idx] : a)),
+      }));
+    }
+
+    if (cancelledRef.current) return;
+    setState((s) => ({
+      ...s,
+      status: final.status,
+      letter: final.letter,
+      flaggedClaims: final.flaggedClaims,
+    }));
+  }, []);
+
+  const run = useCallback(async () => {
+    cancelledRef.current = false;
+    setError(null);
+    if (USE_MOCK) await runMock();
+    else await runReal();
+  }, [runMock, runReal]);
+
+  return { state, run, reset, error, mode: USE_MOCK ? "mock" : "real" };
 }
 
 function sleep(ms: number): Promise<void> {
