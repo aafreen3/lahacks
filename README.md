@@ -7,14 +7,27 @@
 
 Greenlight is a multi-agent platform for prior-authorization appeals. Built for LA Hacks 2026 (Catalyst for Care track).
 
-The product surfaces in two layers:
+The product is two layers, both wired end-to-end:
 
-- **MVP 1 — agent pipeline.** Five Python specialist agents (Policy Reader, Clinical Extractor, Literature Retriever, Letter Drafter, Verifier) + Orchestrator on uAgents/Agentverse. Reads chart + denial + payer policy, drafts a cited appeal letter, refuses to ship if any claim is ungrounded. Live in [`agents/`](./agents) with a FastAPI bridge in [`scripts/api_server.py`](./scripts/api_server.py).
-- **MVP 2 — the platform.** Web UI doctors, medical assistants, and patients all use to manage appeals. Lives at the repo root (`app/`). Currently mock-only on `localStorage`; designed to plug into MVP 1 through a clean API boundary.
+- **Agent pipeline.** Five Python specialist agents (Policy Reader, Clinical Extractor, Literature Retriever, Letter Drafter, Verifier) + Orchestrator on uAgents/Agentverse. Reads chart + denial + payer policy, drafts a cited appeal letter, refuses to ship if any claim is ungrounded. Live in [`agents/`](./agents) and exposed over HTTP via the REST + SSE bridge at [`agents/api/server.py`](./agents/api/server.py).
+- **Web platform.** Next.js dashboard at the repo root (`app/`). Doctors, medical assistants, and patients all use it to manage appeals. **Live-wired to the agent pipeline** through `lib/api.ts` and the `useCaseStream` SSE hook — runs against the real orchestrator, persists to MongoDB, surfaces verifier failures, disables Send-to-insurer when claims are ungrounded.
+
+See [INTEGRATION_NOTES.md](./INTEGRATION_NOTES.md) for the full live-wiring design — endpoints, SSE event flow, MongoDB schema, and what's still mocked (auth only).
 
 ---
 
-## Frontend MVP — running locally
+## Run the full stack locally
+
+You'll need `MONGODB_URI`, `ANTHROPIC_API_KEY`, and `AWS_*` Bedrock credentials in `.env` (see `.env.example`).
+
+In one terminal — start the API bridge:
+
+```bash
+source venv/bin/activate
+uvicorn agents.api.server:app --port 8000 --reload
+```
+
+In another — start the web app:
 
 ```bash
 npm install
@@ -22,7 +35,11 @@ npm run dev
 # open http://localhost:3000
 ```
 
-That's it. **No backend required for the frontend** — every page reads and writes to `localStorage` via a single typed module at [`lib/store.ts`](./lib/store.ts). Seed data populates on first visit (3 hospitals, 3 doctors, 3 medical assistants, 8 patients, 11 cases — including the polished flagship semaglutide / Aetna Better Health case).
+Then log in (any seeded account, e.g. `rchen@ucla.example` / `demo123`), click **New case** → **Run flagship example** → **Run pipeline**. The agent reasoning trace ticks over for ~3 minutes at real LLM speeds; the verifier flags ungrounded claims and disables Send-to-insurer when it does. See INTEGRATION_NOTES section "Test checkpoints" for the exact per-agent timings.
+
+### Frontend-only mode
+
+If you want to iterate on UI without the LLM cost, the `lib/store.ts` mock layer still ships seeded data (3 hospitals, 3 doctors, 3 medical assistants, 8 patients, 11 cases — including the polished flagship semaglutide / Aetna Better Health case) for pages that haven't been migrated to the live API. The dashboard and case-detail pages are API-only; everything else falls back to seed.
 
 ### Demo accounts
 
@@ -34,15 +51,7 @@ All seeded users share the password `demo123`:
 | Medical assistant | `drivera@ucla.example` | Only cases they drafted · Mark-ready-for-review button |
 | Patient | `john.sample@example.com` | Just their own case · status text only, no draft contents |
 
-### What the mock-only boundary means
-
-`lib/store.ts` is the single point of swap. Every page reads/writes through it; no page touches `localStorage` directly. To move to the real backend, replace each `read()` / `write()` in `store.ts` with a Mongo collection call (the collection-shaped API was designed for this) and update `attemptLogin` to use NextAuth + bcrypt. **MOCK AUTH: do not ship as-is — passwords are stored plaintext.**
-
-The agent pipeline (MVP 1) is intentionally not wired into this UI. When you connect them, the cleanest path is:
-
-1. Add an authenticated `POST /api/appeal` route in `app/api/appeal/route.ts` that proxies to `scripts/api_server.py` (or hosts the orchestrator inline).
-2. In the appeal editor / case detail page, replace the seeded letter contents with the FastAPI response.
-3. Keep `lib/store.ts` as the case/letter persistence layer until the Mongo swap.
+> **MOCK AUTH:** passwords are stored plaintext via `lib/store.ts`. Do not ship as-is — replace with NextAuth + bcrypt before any real PHI. Explicit out-of-scope for the hackathon submission.
 
 ---
 
@@ -86,8 +95,14 @@ public/insurance/
   UnitedHealthcare, Humana, Kaiser, Medicare, Medicare Advantage.
   NOT licensed trademarks — replace before any real deployment.
 
-agents/        Python multi-agent pipeline (MVP 1 — independent of this UI)
-scripts/       FastAPI bridge + citation ingest
+agents/        Python multi-agent pipeline
+  orchestrator.py + 5 agent modules + shared/
+  api/server.py   FastAPI bridge — REST + SSE + MongoDB persistence
+                  (hosts `POST /api/cases`, `GET /api/cases/{id}/stream`, etc.)
+hooks/         useCaseStream — SSE consumer for live agent progress
+lib/api.ts     typed client for the bridge
+scripts/       Citation ingest. (scripts/api_server.py is now a re-export
+               shim for back-compat; canonical bridge is agents/api/server.py.)
 data/          Synthetic charts, denial letters, payer policies, citation corpus
 ```
 

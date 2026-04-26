@@ -66,34 +66,57 @@ The verifier is non-negotiable. Healthcare hallucination = patient harm. Every c
 ## Repo layout
 
 ```
-cleared/
+greenlight/
 ├── CLAUDE.md                    # this file
-├── README.md                    # public-facing; includes Innovation Lab badge
+├── README.md                    # public-facing
+├── INTEGRATION_NOTES.md         # full-stack wiring design (read this for the API surface)
+├── AGENTS.md                    # Next.js 16 caveat for AI tools
+├── prior-auth-plan.md           # Day-0 strategic plan (historical)
 ├── .env.example
-├── agents/
+├── agents/                      # Python multi-agent pipeline
+│   ├── orchestrator.py          # entry point; emits structured events via event_callback
 │   ├── policy_reader.py
 │   ├── clinical_extractor.py
-│   ├── literature_retriever.py
+│   ├── literature_retriever.py  # uses shared/retrieval.search() (Atlas Vector Search)
 │   ├── letter_drafter.py
 │   ├── verifier.py
-│   ├── orchestrator.py
+│   ├── api/
+│   │   └── server.py            # FastAPI bridge — REST + SSE + MongoDB persistence
 │   └── shared/
 │       ├── models.py            # uAgents Model classes (request/response schemas)
-│       ├── llm.py               # Claude/ASI:One wrappers
-│       └── chat_protocol.py     # ASI:One chat protocol helpers
+│       ├── llm.py               # Claude wrapper with structured-output validation
+│       ├── chat_protocol.py     # ASI:One chat protocol helpers
+│       └── retrieval.py         # vector search over MongoDB Atlas + Bedrock embeddings
+├── app/                         # Next.js 16 App Router
+│   ├── (public)/                # landing, login, signup
+│   ├── (auth)/                  # dashboard, cases/[id], patients/[id], appeals/[id]
+│   ├── forbidden/
+│   ├── layout.tsx
+│   └── globals.css
+├── components/                  # brand/, case/, layout/, ui/ (shadcn primitives)
+├── hooks/
+│   └── useCaseStream.ts         # SSE consumer; reduces events into per-agent state
+├── lib/
+│   ├── api.ts + api-types.ts    # typed client for the FastAPI bridge
+│   ├── store.ts                 # localStorage mock auth + seed fallback
+│   ├── seed-data.ts             # 3 hospitals · 3 doctors · 8 patients · 11 cases
+│   ├── permissions.ts           # role-based access (doctor/assistant/patient)
+│   └── types.ts + utils.ts
 ├── data/
-│   ├── synthetic_charts/        # 3-5 synthetic patient charts as JSON
-│   ├── policies/                # 2-3 real public payer policy PDFs
+│   ├── README.md                # ID + JSON conventions
+│   ├── citations_README.md      # citation corpus schema + tag vocabulary
+│   ├── flagship_case_notes.md   # demo narrative
+│   ├── citations.json           # 12-entry PubMed/guideline corpus
+│   ├── synthetic_charts/        # FHIR-lite patient charts
 │   ├── denial_letters/          # synthetic denials tied to charts
-│   └── citations.json           # curated PubMed/guideline corpus for MVP 1
-├── src/                         # Next.js app
-│   ├── app/
-│   ├── components/
-│   ├── lib/
-│   └── package.json
+│   ├── policies/                # real public payer policy PDFs (UHC, Aetna, Cigna)
+│   └── fixtures/                # gold-standard agent outputs for testing
+├── scripts/
+│   ├── ingest_citations.py      # one-shot: citations.json → Bedrock → MongoDB
+│   └── api_server.py            # deprecated re-export shim → agents.api.server
 └── docs/
-    ├── architecture.png         # the diagram for the demo
-    └── agent_addresses.md       # registered Agentverse addresses
+    ├── agent_addresses.md       # Agentverse Mailbox addresses (pending)
+    └── vector_search_setup.md   # Atlas UI walkthrough for the citations index
 ```
 
 ---
@@ -123,8 +146,15 @@ Required `.env` variables (mirror in `.env.example`):
 ```
 ANTHROPIC_API_KEY=
 ASI_ONE_API_KEY=
+AGENTVERSE_API_KEY=
 MONGODB_URI=
 ELEVENLABS_API_KEY=                # MVP 3 only
+
+# AWS Bedrock — for embedding citations and queries (literature retrieval)
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_REGION=us-east-2
+EMBEDDING_MODEL_ID=amazon.titan-embed-text-v2:0
 
 AGENT_SEED_ORCHESTRATOR=
 AGENT_SEED_POLICY_READER=
@@ -150,10 +180,11 @@ Generate seeds once with any long random phrase. Treat them like passwords.
 
 ## MVP status
 
-- [ ] **MVP 1 — Core appeal pipeline.** All 5 agents working end-to-end on the flagship case. Verifier catches a planted ungrounded claim. Target: end of Day 1.
-- [ ] **MVP 2 — Platform.** Dashboard with queue view, per-case detail, citation hover, audit trail, hours-saved counter. Target: Day 2 morning.
-- [ ] **MVP 3 — Voice (peer-to-peer briefing or phone-tree navigator).** ElevenLabs. Target: Day 2 afternoon. Cut if MVP 2 polish needs the time.
-- [ ] **Demo recording + Devpost submission.** Target: last 4 hours, hard stop on new features.
+- [x] **MVP 1 — Core appeal pipeline.** All 5 agents + orchestrator working end-to-end. Verifier catches ungrounded claims (consistently 1–4 per flagship run, real LLM behavior, not planted). See `data/fixtures/verifier_flagship_planted.json` and `INTEGRATION_NOTES.md` Section "Test checkpoints" for live timings.
+- [x] **MVP 2 — Platform.** Dashboard with queue view, per-case detail, citation hover, live SSE-driven agent trace, hours-saved counter, role-based permissions, verifier-failure banner with Send-to-insurer disabled. Live-wired to the orchestrator.
+- [ ] **MVP 3 — Voice.** Cut for time.
+- [ ] **Agentverse Mailbox registration.** Agents implemented but not yet registered. See `docs/agent_addresses.md`.
+- [ ] **Demo recording + Devpost submission.** In progress.
 
 ---
 
@@ -161,10 +192,9 @@ Generate seeds once with any long random phrase. Treat them like passwords.
 
 **Patient:** 54M, T2DM, BMI 34, A1c 8.7 despite metformin + glipizide for 9 months.
 **Treatment:** Semaglutide (Ozempic) 1.0mg weekly.
-**Denial reason (Medicare Advantage plan):** "Insufficient documentation of prior therapy failure per coverage criteria."
-**Why this case:** topical, criteria are concrete (diagnosis, BMI, A1c thresholds, prior therapy duration), every judge has heard the GLP-1 PA story, the policy PDF is publicly available.
-
-Backup case: oncology pre-auth for an off-label use with strong NCCN guideline support. Higher emotional weight, harder to build.
+**Payer:** Aetna Better Health (Medicaid). Real public policy `aetna_glp1_medicaid.md`.
+**Denial:** cites `crit_04` (HbA1c lab documentation insufficient) and `crit_08` (inadequate metformin response not demonstrated). See `data/denial_letters/flagship_denial.json`.
+**Why this case:** topical, criteria are concrete, every judge has heard the GLP-1 PA story, the policy PDF is publicly available, and the verifier reliably catches real LLM hallucinations on it (misstated trial numbers, fabricated weight loss, made-up citation IDs) — see `data/fixtures/verifier_flagship_planted.json`.
 
 ---
 
@@ -208,10 +238,10 @@ Append-only. One line per decision. Keeps us from re-litigating things at hour 2
 
 ## Open questions
 
-Resolve before kickoff if possible, otherwise as soon as they become blocking.
-
-- [ ] Final project name + domain registration
-- [ ] Who's the demo presenter? (decide Day 1, they rehearse Day 2 evening)
-- [ ] Which 2-3 payer policies anchor MVP 1? (need public PDFs)
-- [ ] Do we use Synthea for additional charts, or stay hand-written?
-- [ ] Vercel vs Vultr for the web deploy
+- [x] Project name → **Greenlight**
+- [x] Flagship case anchor policy → **Aetna Better Health Medicaid GLP-1** (`data/policies/aetna_glp1_medicaid.md`); UHC and Cigna also sourced as backups
+- [x] Charts → hand-written synthetic (`data/synthetic_charts/flagship_t2dm.json`)
+- [ ] Demo presenter
+- [ ] Domain registration (MLH GoDaddy)
+- [ ] Vercel vs Vultr for web deploy
+- [ ] Agentverse Mailbox registration (blocked on filling `AGENT_SEED_*` in `.env`)
