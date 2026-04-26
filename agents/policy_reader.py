@@ -161,6 +161,7 @@ def extract_criteria(
         system=_SYSTEM_PROMPT,
         user=user_prompt,
         response_model=_ExtractionResult,
+        model="claude-haiku-4-5-20251001",
     )
 
     # Convert LLM output → shared models

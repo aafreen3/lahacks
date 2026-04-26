@@ -162,6 +162,158 @@ def _convert_llm_items(
     return evidence_map, counter
 
 
+def _extract_supplementary_spans(
+    chart: dict,
+    doc_title: str,
+    span_counter_start: int,
+) -> tuple[list[EvidenceItem], int]:
+    """Extract supplementary chart spans for demographics, full medication
+    list, vitals, and problem list — independent of policy criteria.
+
+    These spans let the Letter Drafter ground contextual claims (age, sex,
+    BMI, non-diabetes medications, medication start dates, comorbidities)
+    that the criterion-driven extraction misses.
+    """
+    spans: list[EvidenceItem] = []
+    counter = span_counter_start
+
+    patient = chart.get("patient", {})
+
+    # ── Demographics ───────────────────────────────────────────
+    age = patient.get("age", "")
+    sex = patient.get("sex", "")
+    dob = patient.get("dob", "")
+    if age or sex:
+        counter += 1
+        demo_parts = []
+        if age:
+            demo_parts.append(f"age {age}")
+        if sex:
+            demo_parts.append(f"sex {sex}")
+        if dob:
+            demo_parts.append(f"DOB {dob}")
+        spans.append(
+            EvidenceItem(
+                criterion_id="supplementary_demographics",
+                met=True,
+                chart_span=SourceSpan(
+                    span_id=f"chart_span_{counter:03d}",
+                    source_type=SourceType.CHART,
+                    document_title=doc_title,
+                    text=", ".join(demo_parts),
+                    location="patient",
+                ),
+                reasoning="Demographics extracted from patient header.",
+            )
+        )
+
+    # ── Full problem list ──────────────────────────────────────
+    for prob in chart.get("problem_list", []):
+        counter += 1
+        desc = prob.get("description", "")
+        code = prob.get("code", "")
+        onset = prob.get("onset_date", "")
+        status = prob.get("status", "")
+        text = f"{desc} ({code}), onset {onset}, status {status}"
+        spans.append(
+            EvidenceItem(
+                criterion_id="supplementary_problem_list",
+                met=True,
+                chart_span=SourceSpan(
+                    span_id=f"chart_span_{counter:03d}",
+                    source_type=SourceType.CHART,
+                    document_title=doc_title,
+                    text=text,
+                    location=f"problem_list[id={prob.get('id', '')}]",
+                ),
+                reasoning="Problem list entry.",
+            )
+        )
+
+    # ── Full medication list (with start dates) ────────────────
+    for med in chart.get("medications", []):
+        counter += 1
+        name = med.get("name", "")
+        dose = med.get("dose", "")
+        route = med.get("route", "")
+        freq = med.get("frequency", "")
+        start = med.get("start_date", "")
+        status = med.get("status", "")
+        notes = med.get("notes", "")
+        text = f"{name} {dose} {route} {freq}, start_date {start}, status {status}"
+        if notes:
+            text += f". {notes}"
+        spans.append(
+            EvidenceItem(
+                criterion_id="supplementary_medications",
+                met=True,
+                chart_span=SourceSpan(
+                    span_id=f"chart_span_{counter:03d}",
+                    source_type=SourceType.CHART,
+                    document_title=doc_title,
+                    text=text,
+                    location=f"medications[id={med.get('id', '')}]",
+                ),
+                reasoning="Full medication entry with start date.",
+            )
+        )
+
+    # ── Key vitals ─────────────────────────────────────────────
+    for vital in chart.get("vital_signs", []):
+        counter += 1
+        name = vital.get("name", "")
+        value = vital.get("value", "")
+        unit = vital.get("unit", "")
+        date = vital.get("date", "")
+        text = f"{name}: {value} {unit} ({date})" if date else f"{name}: {value} {unit}"
+        spans.append(
+            EvidenceItem(
+                criterion_id="supplementary_vitals",
+                met=True,
+                chart_span=SourceSpan(
+                    span_id=f"chart_span_{counter:03d}",
+                    source_type=SourceType.CHART,
+                    document_title=doc_title,
+                    text=text,
+                    location=f"vital_signs[id={vital.get('id', '')}]",
+                ),
+                reasoning="Vital sign entry.",
+            )
+        )
+
+    # ── Clinical note plan excerpts ──────────────────────────
+    # Extract "Plan:" lines from clinical notes so the drafter can
+    # cite the specific treatment recommendation.
+    import re
+
+    for note in chart.get("clinical_notes", []):
+        note_text = note.get("text", "")
+        # Look for "Plan: <treatment>" pattern in note text
+        plan_match = re.search(
+            r"Plan:\s*(.+?)\.\s+(?:No contraindications|Pt |Patient )",
+            note_text,
+        )
+        if plan_match:
+            counter += 1
+            plan_text = "Plan: " + plan_match.group(1).strip() + "."
+            spans.append(
+                EvidenceItem(
+                    criterion_id="supplementary_plan",
+                    met=True,
+                    chart_span=SourceSpan(
+                        span_id=f"chart_span_{counter:03d}",
+                        source_type=SourceType.CHART,
+                        document_title=doc_title,
+                        text=plan_text,
+                        location=f"clinical_notes[id={note.get('id', '')}]",
+                    ),
+                    reasoning="Treatment plan from clinical note.",
+                )
+            )
+
+    return spans, counter
+
+
 def extract_evidence(
     chart: dict,
     criteria: list[CoverageCriterion],
@@ -169,7 +321,8 @@ def extract_evidence(
     """Call Claude to map chart evidence to each coverage criterion.
 
     Uses a single LLM call with max_tokens=8192 for the full evidence
-    extraction, plus a separate plain-text call for the patient summary.
+    extraction, a supplementary code pass for demographics/meds/vitals/
+    problems, plus a separate plain-text call for the patient summary.
 
     Parameters
     ----------
@@ -202,17 +355,25 @@ def extract_evidence(
         system=_SYSTEM_PROMPT,
         user=user_prompt,
         response_model=_ExtractionResultLLM,
+        model="claude-haiku-4-5-20251001",
         max_tokens=8192,
     )
 
-    all_evidence, _ = _convert_llm_items(
+    criterion_evidence, counter = _convert_llm_items(
         result.evidence_items, doc_title, 0
     )
+
+    # ── Supplementary spans (pure code — no LLM) ──────────────
+    supplementary, _ = _extract_supplementary_spans(
+        chart, doc_title, counter
+    )
+    all_evidence = criterion_evidence + supplementary
 
     # ── Patient summary (separate call, plain text) ───────────
     patient_summary: str = llm_call(
         system=_SUMMARY_SYSTEM_PROMPT,
         user=f"--- PATIENT CHART ---\n{chart_json_str}\n--- END CHART ---",
+        model="claude-haiku-4-5-20251001",
     )
 
     return ClinicalExtractorResponse(

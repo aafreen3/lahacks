@@ -11,7 +11,7 @@ over the uAgents messaging layer.
 from __future__ import annotations
 
 from enum import Enum
-from typing import Optional
+from typing import Literal, Optional
 
 from uagents import Model
 
@@ -86,6 +86,7 @@ class ClaimVerdict(Model):
     claim_id: str  # FK → FactualClaim.claim_id
     grounded: bool
     rationale: str  # why grounded / why not
+    severity: Optional[str] = None  # "major" | "minor" | None (when grounded)
     matched_span: Optional[SourceSpan] = None  # the span that grounds it, if any
 
 

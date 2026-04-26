@@ -1,0 +1,569 @@
+{
+  "evidence_map": [
+    {
+      "criterion_id": "crit_01",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_001",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "metformin 1000 mg BID, start_date: 2022-04-01, status: active",
+        "location": "medications[id=med-001]"
+      },
+      "reasoning": "Patient filled metformin 1000 mg BID on 2022-04-01 and remains on continuous active therapy through the current date (2026-04-10), providing far more than the required 30-day supply within the past 180 days."
+    },
+    {
+      "criterion_id": "crit_01",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_002",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "54M w/ T2DM, obesity, HLD, HTN, presents for 9-mo f/u on metformin 1000 BID + glipizide 10 mg daily. Reports adherence to both agents x 9 mo.",
+        "location": "clinical_notes[id=note-003]"
+      },
+      "reasoning": "Patient filled metformin 1000 mg BID on 2022-04-01 and remains on continuous active therapy through the current date (2026-04-10), providing far more than the required 30-day supply within the past 180 days."
+    },
+    {
+      "criterion_id": "crit_02",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_003",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "The GLP-1 claim date is not explicitly provided in the chart. Assuming the claim date is at or near the last clinical note (2026-04-10), metformin was last filled on approximately 2022-04-01, which is far more than 10 days prior. However, without explicit claim date documentation, this cannot be definitively confirmed; no pharmacy claim or fill date for the GLP-1 prescription is present in the chart."
+    },
+    {
+      "criterion_id": "crit_03",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_004",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "Step-therapy criteria crit_01 and crit_02 cannot both be confirmed due to missing GLP-1 claim date, so step-therapy auto-approval cannot be asserted. Proceeding to evaluate initial approval criteria crit_04 through crit_08."
+    },
+    {
+      "criterion_id": "crit_04",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_005",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Hemoglobin A1c 8.7% (2026-04-10)",
+        "location": "lab_results[id=lab-003]"
+      },
+      "reasoning": "Multiple HbA1c values all exceed 6.5% threshold (8.7%, 8.9%, 9.2%), confirming T2DM diagnosis through laboratory evidence. Problem list also documents active T2DM diagnosis."
+    },
+    {
+      "criterion_id": "crit_04",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_006",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Hemoglobin A1c 8.9% (2025-12-15)",
+        "location": "lab_results[id=lab-002]"
+      },
+      "reasoning": "Multiple HbA1c values all exceed 6.5% threshold (8.7%, 8.9%, 9.2%), confirming T2DM diagnosis through laboratory evidence. Problem list also documents active T2DM diagnosis."
+    },
+    {
+      "criterion_id": "crit_04",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_007",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Hemoglobin A1c 9.2% (2025-07-10)",
+        "location": "lab_results[id=lab-001]"
+      },
+      "reasoning": "Multiple HbA1c values all exceed 6.5% threshold (8.7%, 8.9%, 9.2%), confirming T2DM diagnosis through laboratory evidence. Problem list also documents active T2DM diagnosis."
+    },
+    {
+      "criterion_id": "crit_04",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_008",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Type 2 diabetes mellitus without complications, onset_date: 2022-03-15",
+        "location": "problem_list[id=prob-001]"
+      },
+      "reasoning": "Multiple HbA1c values all exceed 6.5% threshold (8.7%, 8.9%, 9.2%), confirming T2DM diagnosis through laboratory evidence. Problem list also documents active T2DM diagnosis."
+    },
+    {
+      "criterion_id": "crit_05",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_009",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "No OGTT or 2-hour plasma glucose test documented in the chart."
+    },
+    {
+      "criterion_id": "crit_06",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_010",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Denies polyuria, polydipsia, blurred vision, paresthesias",
+        "location": "clinical_notes[id=note-003]"
+      },
+      "reasoning": "Patient explicitly denies classic hyperglycemia symptoms (polyuria, polydipsia) in the most recent clinical note. No random plasma glucose \u2265200 mg/dL documented. This criterion is not met."
+    },
+    {
+      "criterion_id": "crit_07",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_011",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Fasting glucose 178 mg/dL (2026-04-10)",
+        "location": "lab_results[id=lab-004]"
+      },
+      "reasoning": "Fasting glucose of 178 mg/dL (2026-04-10) exceeds the diagnostic threshold of 126 mg/dL. This is documented as a lab value and clinical context supports it as a fasting glucose (part of routine diabetes monitoring labs)."
+    },
+    {
+      "criterion_id": "crit_07",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_012",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Labs today: A1c 8.7 (was 9.2 in Jul 2025, 8.9 in Dec 2025)",
+        "location": "clinical_notes[id=note-003]"
+      },
+      "reasoning": "Fasting glucose of 178 mg/dL (2026-04-10) exceeds the diagnostic threshold of 126 mg/dL. This is documented as a lab value and clinical context supports it as a fasting glucose (part of routine diabetes monitoring labs)."
+    },
+    {
+      "criterion_id": "crit_08",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_013",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "T2DM uncontrolled on dual oral therapy x 9 mo. Patient has demonstrated inadequate response despite adherence to maximally tolerated metformin 1000 BID + glipizide 10 mg daily for 9 months. A1c trajectory 9.2 -> 8.9 -> 8.7 confirms inadequate response.",
+        "location": "clinical_notes[id=note-003]"
+      },
+      "reasoning": "Documentation explicitly states inadequate response to metformin at maximally tolerated dose (1000 BID for ~3 years) with sustained A1c values above target despite addition of glipizide for 9 months. No documentation of intolerance or contraindication, but inadequate response is clearly established."
+    },
+    {
+      "criterion_id": "crit_08",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_014",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "T2DM uncontrolled on metformin monotherapy x ~3 yr at maximally tolerated dose 1000 BID.",
+        "location": "clinical_notes[id=note-001]"
+      },
+      "reasoning": "Documentation explicitly states inadequate response to metformin at maximally tolerated dose (1000 BID for ~3 years) with sustained A1c values above target despite addition of glipizide for 9 months. No documentation of intolerance or contraindication, but inadequate response is clearly established."
+    },
+    {
+      "criterion_id": "crit_08",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_015",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "glipizide 10 mg daily, start_date: 2025-07-15, status: active",
+        "location": "medications[id=med-002]"
+      },
+      "reasoning": "Documentation explicitly states inadequate response to metformin at maximally tolerated dose (1000 BID for ~3 years) with sustained A1c values above target despite addition of glipizide for 9 months. No documentation of intolerance or contraindication, but inadequate response is clearly established."
+    },
+    {
+      "criterion_id": "crit_09",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_016",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Hemoglobin A1c 8.7% (2026-04-10)",
+        "location": "lab_results[id=lab-003]"
+      },
+      "reasoning": "Patient is on combination therapy (metformin + glipizide) and A1c is 8.7%, which exceeds the 7.5% threshold for this alternative criterion."
+    },
+    {
+      "criterion_id": "crit_09",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_017",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "metformin 1000 mg BID",
+        "location": "medications[id=med-001]"
+      },
+      "reasoning": "Patient is on combination therapy (metformin + glipizide) and A1c is 8.7%, which exceeds the 7.5% threshold for this alternative criterion."
+    },
+    {
+      "criterion_id": "crit_09",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_018",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "glipizide 10 mg daily",
+        "location": "medications[id=med-002]"
+      },
+      "reasoning": "Patient is on combination therapy (metformin + glipizide) and A1c is 8.7%, which exceeds the 7.5% threshold for this alternative criterion."
+    },
+    {
+      "criterion_id": "crit_10",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_019",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "No established cardiovascular disease diagnosis documented in the problem list. While patient has hypertension and hyperlipidemia (risk factors), no CVD diagnosis (e.g., CAD, prior MI, stroke) is present."
+    },
+    {
+      "criterion_id": "crit_11",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_020",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "eGFR 88 mL/min/1.73m2 (2026-04-10)",
+        "location": "lab_results[id=lab-010]"
+      },
+      "reasoning": "No CKD diagnosis documented in the problem list. Recent eGFR is 88, indicating normal renal function and absence of CKD."
+    },
+    {
+      "criterion_id": "crit_12",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_021",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "This criterion applies only to continuation/renewal scenarios after stable maintenance therapy for \u22653 months. This is an initial authorization request, so crit_12 does not apply."
+    },
+    {
+      "criterion_id": "crit_13",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_022",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "This criterion applies only to continuation/renewal. This is an initial authorization request."
+    },
+    {
+      "criterion_id": "crit_14",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_023",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "This criterion applies only to continuation/renewal. This is an initial authorization request."
+    },
+    {
+      "criterion_id": "crit_15",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_024",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "This criterion applies only to Ozempic continuation/renewal. This is an initial authorization request."
+    },
+    {
+      "criterion_id": "crit_16",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_025",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "This criterion applies only to Ozempic continuation/renewal. This is an initial authorization request."
+    },
+    {
+      "criterion_id": "crit_17",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_026",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "Coverage criterion for approval period; assumes 12-month approval period applies to this authorization as stated in policy."
+    },
+    {
+      "criterion_id": "crit_18",
+      "met": false,
+      "chart_span": {
+        "span_id": "chart_span_027",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "[no supporting evidence found in chart]",
+        "location": "N/A"
+      },
+      "reasoning": "No quantity level limits information provided in the chart or claim submission. Cannot verify formulary quantity limits without additional information."
+    },
+    {
+      "criterion_id": "crit_19",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_028",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Type 2 diabetes mellitus without complications",
+        "location": "problem_list[id=prob-001]"
+      },
+      "reasoning": "Patient has Type 2 diabetes mellitus, not Type 1 diabetes. No Type 1 diabetes diagnosis documented. Ozempic is not contraindicated on this basis."
+    },
+    {
+      "criterion_id": "crit_20",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_029",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "metformin 1000 mg BID",
+        "location": "medications[id=med-001]"
+      },
+      "reasoning": "Current medications include metformin, glipizide, atorvastatin, and lisinopril. No liraglutide-containing products are documented. Semaglutide can be safely co-administered without contraindication."
+    },
+    {
+      "criterion_id": "crit_20",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_030",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "glipizide 10 mg daily",
+        "location": "medications[id=med-002]"
+      },
+      "reasoning": "Current medications include metformin, glipizide, atorvastatin, and lisinopril. No liraglutide-containing products are documented. Semaglutide can be safely co-administered without contraindication."
+    },
+    {
+      "criterion_id": "crit_20",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_031",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "atorvastatin 20 mg daily",
+        "location": "medications[id=med-003]"
+      },
+      "reasoning": "Current medications include metformin, glipizide, atorvastatin, and lisinopril. No liraglutide-containing products are documented. Semaglutide can be safely co-administered without contraindication."
+    },
+    {
+      "criterion_id": "crit_20",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_032",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "lisinopril 10 mg daily",
+        "location": "medications[id=med-004]"
+      },
+      "reasoning": "Current medications include metformin, glipizide, atorvastatin, and lisinopril. No liraglutide-containing products are documented. Semaglutide can be safely co-administered without contraindication."
+    },
+    {
+      "criterion_id": "supplementary_demographics",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_033",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "age 54, sex M, DOB 1971-08-12",
+        "location": "patient"
+      },
+      "reasoning": "Demographics extracted from patient header."
+    },
+    {
+      "criterion_id": "supplementary_problem_list",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_034",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Type 2 diabetes mellitus without complications (E11.9), onset 2022-03-15, status active",
+        "location": "problem_list[id=prob-001]"
+      },
+      "reasoning": "Problem list entry."
+    },
+    {
+      "criterion_id": "supplementary_problem_list",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_035",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Obesity, unspecified (E66.9), onset 2022-03-15, status active",
+        "location": "problem_list[id=prob-002]"
+      },
+      "reasoning": "Problem list entry."
+    },
+    {
+      "criterion_id": "supplementary_problem_list",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_036",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Hyperlipidemia, unspecified (E78.5), onset 2023-01-10, status active",
+        "location": "problem_list[id=prob-003]"
+      },
+      "reasoning": "Problem list entry."
+    },
+    {
+      "criterion_id": "supplementary_problem_list",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_037",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Essential (primary) hypertension (I10), onset 2023-01-10, status active",
+        "location": "problem_list[id=prob-004]"
+      },
+      "reasoning": "Problem list entry."
+    },
+    {
+      "criterion_id": "supplementary_medications",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_038",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "metformin 1000 mg PO BID, start_date 2022-04-01, status active",
+        "location": "medications[id=med-001]"
+      },
+      "reasoning": "Full medication entry with start date."
+    },
+    {
+      "criterion_id": "supplementary_medications",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_039",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "glipizide 10 mg PO daily, start_date 2025-07-15, status active. Titrated from 5 mg to 10 mg daily over 4 weeks based on FBG response.",
+        "location": "medications[id=med-002]"
+      },
+      "reasoning": "Full medication entry with start date."
+    },
+    {
+      "criterion_id": "supplementary_medications",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_040",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "atorvastatin 20 mg PO daily, start_date 2023-01-10, status active",
+        "location": "medications[id=med-003]"
+      },
+      "reasoning": "Full medication entry with start date."
+    },
+    {
+      "criterion_id": "supplementary_medications",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_041",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "lisinopril 10 mg PO daily, start_date 2023-01-10, status active",
+        "location": "medications[id=med-004]"
+      },
+      "reasoning": "Full medication entry with start date."
+    },
+    {
+      "criterion_id": "supplementary_vitals",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_042",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "BMI: 34.0 kg/m2 (2026-04-10)",
+        "location": "vital_signs[id=vital-001]"
+      },
+      "reasoning": "Vital sign entry."
+    },
+    {
+      "criterion_id": "supplementary_vitals",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_043",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Weight: 237 lb (2026-04-10)",
+        "location": "vital_signs[id=vital-002]"
+      },
+      "reasoning": "Vital sign entry."
+    },
+    {
+      "criterion_id": "supplementary_vitals",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_044",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Height: 70 in (2026-04-10)",
+        "location": "vital_signs[id=vital-003]"
+      },
+      "reasoning": "Vital sign entry."
+    },
+    {
+      "criterion_id": "supplementary_vitals",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_045",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Blood pressure: 138/86 mmHg (2026-04-10)",
+        "location": "vital_signs[id=vital-004]"
+      },
+      "reasoning": "Vital sign entry."
+    },
+    {
+      "criterion_id": "supplementary_vitals",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_046",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Heart rate: 78 bpm (2026-04-10)",
+        "location": "vital_signs[id=vital-005]"
+      },
+      "reasoning": "Vital sign entry."
+    },
+    {
+      "criterion_id": "supplementary_plan",
+      "met": true,
+      "chart_span": {
+        "span_id": "chart_span_047",
+        "source_type": "chart",
+        "document_title": "Patient Chart \u2014 John Sample (pt-001)",
+        "text": "Plan: semaglutide (Ozempic) 1.0 mg subcutaneous weekly.",
+        "location": "clinical_notes[id=note-003]"
+      },
+      "reasoning": "Treatment plan from clinical note."
+    }
+  ],
+  "patient_summary": "54-year-old male with type 2 diabetes mellitus for 3 years, obesity (BMI 34.0), hyperlipidemia, and hypertension presenting with inadequate glycemic control on dual oral antidiabetic therapy. Currently on metformin 1000 mg BID (started April 2022) and glipizide 10 mg daily (titrated to this dose over 4 weeks, started July 2025), with A1c trajectory of 9.2% (July 2025) \u2192 8.9% (December 2025) \u2192 8.7% (April 2026), still above target of <7.0%. Most recent fasting glucose 178 mg/dL. Additional medications include atorvastatin 20 mg daily for hyperlipidemia and lisinopril 10 mg daily for blood pressure control (current BP 138/86). Recent lipid panel shows total cholesterol 195 mg/dL, HDL 38 mg/dL (low), LDL 122 mg/dL (elevated), and triglycerides 220 mg/dL (elevated). Renal function preserved with creatinine 0.95 mg/dL and eGFR 88 mL/min/1.73m\u00b2. TSH normal at 2.1 uIU/mL. Given inadequate response to maximally tolerated dual oral agents despite documented adherence for 9 months, patient has been counseled on and is agreeable to escalation with GLP-1 receptor agonist (semaglutide 1.0 mg weekly), with prior authorization pending."
+}
