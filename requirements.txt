@@ -19,6 +19,7 @@ distro==1.9.0
 dnspython==2.8.0
 docstring_parser==0.18.0
 ecdsa==0.19.2
+fastapi==0.136.1
 filelock==3.29.0
 frozenlist==1.8.0
 googleapis-common-protos==1.74.0
