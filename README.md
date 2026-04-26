@@ -132,3 +132,7 @@ After `npm run dev`, go through these as real users to verify nothing regressed:
 ## Built for
 
 LA Hacks 2026 · Catalyst for Care track. Multi-agent on Agentverse. MongoDB Atlas Vector Search for the literature retriever. ElevenLabs voice in MVP 3. Built with Claude Code throughout.
+
+## Team
+
+Rishabh Chhabra, Aafreen Nazimuddin, Ainesh Basu — University of Illinois Urbana-Champaign.

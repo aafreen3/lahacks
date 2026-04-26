@@ -139,8 +139,8 @@ export default function AboutPage() {
         <Card className="mt-4">
           <CardContent>
             <p className="text-sm">
-              Built at LA Hacks 2026 by a team of three —{" "}
-              <span className="opacity-60">TODO: teammate names</span>.
+              Built at LA Hacks 2026 by Rishabh Chhabra, Aafreen Nazimuddin,
+              and Ainesh Basu — University of Illinois Urbana-Champaign.
             </p>
             <p className="mt-2 text-xs text-[color:var(--fg-muted)]">
               Catalyst for Care track. Multi-agent on Agentverse.

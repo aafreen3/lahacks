@@ -346,10 +346,14 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="border-t border-[color:var(--border)]">
         <div className="mx-auto max-w-6xl px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[color:var(--fg-muted)]">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <Logo size="sm" href={null} />
             <span className="opacity-50">·</span>
             <span>Built at LA Hacks 2026 · Catalyst for Care</span>
+            <span className="opacity-50">·</span>
+            <span className="opacity-80">
+              Rishabh Chhabra, Aafreen Nazimuddin, Ainesh Basu — UIUC
+            </span>
           </div>
           <div className="flex items-center gap-4">
             <Link href="/about" className="hover:text-[color:var(--fg)]">

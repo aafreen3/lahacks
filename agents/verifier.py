@@ -56,6 +56,7 @@ class _VerdictLLM(BaseModel):
     grounded: bool
     rationale: str
     severity: str | None = None  # "minor" | "major" | None (when grounded)
+    suggested_fix: str | None = None  # rewrite the human can paste in for ungrounded claims
 
 
 class _VerificationResultLLM(BaseModel):
@@ -115,6 +116,17 @@ For severity on ungrounded claims:
 with no basis in the source
   - "minor": unsupported descriptor, paraphrase that slightly overreaches, \
 or a minor detail not confirmed by the source
+
+For ungrounded claims ONLY, also produce a `suggested_fix` — a concrete \
+rewrite of the claim that a human can paste directly into the letter to \
+make it grounded.  The rewrite must use ONLY information present in the \
+provided source text.  If the source genuinely doesn't support the claim \
+at all, the suggested_fix should be a more conservative version of the \
+claim that drops the unsupported portion (or the literal word "REMOVE \
+this claim" if no defensible version exists).  Keep the rewrite in the \
+same voice as the original — first-person clinical, professional.
+
+For grounded claims, leave `suggested_fix` as null.
 
 Output one verdict per claim.  Keep rationale to 1-2 sentences.\
 """
@@ -215,6 +227,11 @@ def verify_letter(
                         f"pipeline outputs: {unresolved}"
                     ),
                     severity="major",
+                    suggested_fix=(
+                        "REMOVE this claim — the cited source(s) "
+                        f"{unresolved} do not exist in this case's "
+                        "extracted spans/citations."
+                    ),
                 )
             )
         else:
@@ -271,6 +288,7 @@ def verify_letter(
                     rationale=v.rationale,
                     severity=v.severity if not v.grounded else None,
                     matched_span=matched_span,
+                    suggested_fix=v.suggested_fix if not v.grounded else None,
                 )
             )
 

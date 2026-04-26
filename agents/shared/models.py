@@ -88,6 +88,7 @@ class ClaimVerdict(Model):
     rationale: str  # why grounded / why not
     severity: Optional[str] = None  # "major" | "minor" | None (when grounded)
     matched_span: Optional[SourceSpan] = None  # the span that grounds it, if any
+    suggested_fix: Optional[str] = None  # for ungrounded claims, a concrete rewrite the human can apply
 
 
 # ═══════════════════════════════════════════════════════════════

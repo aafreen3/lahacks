@@ -20,6 +20,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, Future
 from pathlib import Path
+from typing import Any, Callable, Optional
 
 from uagents import Agent, Context
 
@@ -52,6 +53,8 @@ def run_pipeline(
     treatment: str,
     policy_text: str,
     payer_name: str,
+    *,
+    event_callback: Optional[Callable[[dict[str, Any]], None]] = None,
 ) -> AppealResponse:
     """Run the full 5-agent appeal pipeline end-to-end.
 
@@ -67,6 +70,12 @@ def run_pipeline(
         Raw text of the payer coverage policy.
     payer_name : str
         Payer name for addressee.
+    event_callback : Optional[Callable]
+        If provided, called for each pipeline lifecycle event (agent_started,
+        agent_completed, agent_failed, verifier_complete, pipeline_complete).
+        Used by the FastAPI bridge (agents/api/server.py) to surface live
+        progress over Server-Sent Events. Errors raised inside the callback
+        are swallowed so they don't kill the pipeline.
 
     Returns
     -------
@@ -82,7 +91,21 @@ def run_pipeline(
         entry = f"[+{elapsed}ms] {agent}: {message}{dur_str}"
         audit_trail.append(entry)
 
+    def _emit(event: dict[str, Any]) -> None:
+        """Publish a structured event. No-op if no callback was provided."""
+        if event_callback is None:
+            return
+        try:
+            event_callback({**event, "elapsed_ms": int((time.time() - total_start) * 1000)})
+        except Exception:  # noqa: BLE001 — never let consumer errors kill the pipeline
+            pass
+
+    def _model_to_dict(model: Any) -> dict:
+        """Coerce a uagents/pydantic Model to a JSON-safe plain dict."""
+        return json.loads(model.json())
+
     _log("orchestrator", "pipeline started")
+    _emit({"event": "pipeline_started"})
 
     # ── 1. Policy Reader + Literature Retriever (parallel) ────
     # These two are independent — run concurrently.
@@ -109,30 +132,81 @@ def run_pipeline(
             dur = int((time.time() - t0) * 1000)
             return None, None, dur, e
 
+    _emit({"event": "agent_started", "agent": "policy_reader"})
+    _emit({"event": "agent_started", "agent": "literature_retriever"})
+
     with ThreadPoolExecutor(max_workers=2) as pool:
         pr_future: Future = pool.submit(_run_policy_reader)
         lr_future: Future = pool.submit(_run_literature_retriever)
 
     pr_response, pr_dur = pr_future.result()
-    _log("policy_reader", f"extracted {len(pr_response.criteria)} criteria", pr_dur)
+    pr_summary = f"extracted {len(pr_response.criteria)} criteria"
+    _log("policy_reader", pr_summary, pr_dur)
+    _emit({
+        "event": "agent_completed",
+        "agent": "policy_reader",
+        "summary": pr_summary,
+        "duration_ms": pr_dur,
+        "payload": {
+            "criteria_count": len(pr_response.criteria),
+            "policy_title": pr_response.policy_title,
+            "criteria": [_model_to_dict(c) for c in pr_response.criteria],
+        },
+    })
 
     lr_result = lr_future.result()
     lr_resp_raw, query_plan, lr_dur, lr_error = lr_result
     if lr_error is None:
         lr_response = lr_resp_raw
-        _log("literature_retriever", f"retrieved {len(lr_response.citations)} citations from {len(query_plan.queries)} queries", lr_dur)
+        lr_summary = (
+            f"retrieved {len(lr_response.citations)} citations from "
+            f"{len(query_plan.queries)} queries"
+        )
+        _log("literature_retriever", lr_summary, lr_dur)
+        _emit({
+            "event": "agent_completed",
+            "agent": "literature_retriever",
+            "summary": lr_summary,
+            "duration_ms": lr_dur,
+            "payload": {
+                "citation_count": len(lr_response.citations),
+                "citations": [_model_to_dict(c) for c in lr_response.citations],
+            },
+        })
     else:
         _log("literature_retriever", f"FAILED: {type(lr_error).__name__}: {lr_error}", lr_dur)
         from shared.models import LiteratureResponse  # noqa: E402
         lr_response = LiteratureResponse(citations=[])
+        # Failure here is non-fatal — pipeline degrades but continues with no citations.
+        _emit({
+            "event": "agent_failed",
+            "agent": "literature_retriever",
+            "summary": f"{type(lr_error).__name__}: {lr_error}",
+            "duration_ms": lr_dur,
+            "fatal": False,
+        })
 
     # ── 2. Clinical Extractor (needs policy criteria) ────────
+    _emit({"event": "agent_started", "agent": "clinical_extractor"})
     t0 = time.time()
     ce_response = extract_evidence(chart, pr_response.criteria)
     dur = int((time.time() - t0) * 1000)
-    _log("clinical_extractor", f"mapped {len(ce_response.evidence_map)} evidence items", dur)
+    ce_summary = f"mapped {len(ce_response.evidence_map)} evidence items"
+    _log("clinical_extractor", ce_summary, dur)
+    _emit({
+        "event": "agent_completed",
+        "agent": "clinical_extractor",
+        "summary": ce_summary,
+        "duration_ms": dur,
+        "payload": {
+            "evidence_count": len(ce_response.evidence_map),
+            "patient_summary": ce_response.patient_summary,
+            "evidence_map": [_model_to_dict(e) for e in ce_response.evidence_map],
+        },
+    })
 
     # ── 4. Letter Drafter ────────────────────────────────────
+    _emit({"event": "agent_started", "agent": "letter_drafter"})
     t0 = time.time()
     denial_reason = denial_letter.get("denial_reason_text", "")
     ld_response = draft_letter(
@@ -143,24 +217,66 @@ def run_pipeline(
         patient_summary=ce_response.patient_summary,
     )
     dur = int((time.time() - t0) * 1000)
-    _log("letter_drafter", f"drafted {len(ld_response.sections)} sections, {len(ld_response.claims)} claims", dur)
+    ld_summary = (
+        f"drafted {len(ld_response.sections)} sections, {len(ld_response.claims)} claims"
+    )
+    _log("letter_drafter", ld_summary, dur)
+    _emit({
+        "event": "agent_completed",
+        "agent": "letter_drafter",
+        "summary": ld_summary,
+        "duration_ms": dur,
+        "payload": {
+            "section_count": len(ld_response.sections),
+            "claim_count": len(ld_response.claims),
+            "full_letter": ld_response.full_letter,
+            "sections": [_model_to_dict(s) for s in ld_response.sections],
+            "claims": [_model_to_dict(c) for c in ld_response.claims],
+        },
+    })
 
     # ── 5. Verifier ──────────────────────────────────────────
+    _emit({"event": "agent_started", "agent": "verifier"})
     t0 = time.time()
     vr_response = verify_letter(ld_response, pr_response, ce_response, lr_response)
     dur = int((time.time() - t0) * 1000)
-    _log("verifier", f"{vr_response.ungrounded_count} ungrounded, ship={vr_response.all_grounded}", dur)
+    vr_summary = f"{vr_response.ungrounded_count} ungrounded, ship={vr_response.all_grounded}"
+    _log("verifier", vr_summary, dur)
+    _emit({
+        "event": "agent_completed",
+        "agent": "verifier",
+        "summary": vr_summary,
+        "duration_ms": dur,
+        "payload": {
+            "all_grounded": vr_response.all_grounded,
+            "ungrounded_count": vr_response.ungrounded_count,
+            "verdicts": [_model_to_dict(v) for v in vr_response.verdicts],
+        },
+    })
+    _emit({
+        "event": "verifier_complete",
+        "verified": vr_response.all_grounded,
+        "ungrounded_count": vr_response.ungrounded_count,
+        "verdicts": [_model_to_dict(v) for v in vr_response.verdicts],
+    })
 
     total_dur = int((time.time() - total_start) * 1000)
     _log("orchestrator", f"pipeline complete ({total_dur}ms total)")
 
-    return AppealResponse(
+    response = AppealResponse(
         sections=ld_response.sections,
         full_letter=ld_response.full_letter,
         verified=vr_response.all_grounded,
         verdicts=vr_response.verdicts,
         audit_trail=audit_trail,
     )
+    _emit({
+        "event": "pipeline_complete",
+        "verified": vr_response.all_grounded,
+        "ungrounded_count": vr_response.ungrounded_count,
+        "duration_ms": total_dur,
+    })
+    return response
 
 
 # ═══════════════════════════════════════════════════════════════
