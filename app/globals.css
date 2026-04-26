@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (driven by next-themes). */
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Greenlight brand palette — single green ramp, used sparingly. */
+  --color-brand-50:  #f0faf0;
+  --color-brand-100: #dcf3dc;
+  --color-brand-200: #b8e6b8;
+  --color-brand-300: #8dd48d;
+  --color-brand-400: #5cb85c;
+  --color-brand-500: #3a9d3a;
+  --color-brand-600: #2d8a3e;
+  --color-brand-700: #1f6b32;
+  --color-brand-800: #15532a;
+  --color-brand-900: #0a3318;
+
+  /* Fonts — wired via next/font in layout.tsx. */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, "Times New Roman",
+    serif;
+  /* Display face for the Greenlight wordmark + hero only. Variable Fraunces. */
+  --font-display: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+}
+
+/* Light mode (default) ─────────────────────────────────────── */
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-muted: #f8fafc;          /* slate-50 */
+  --fg: #0f172a;                /* slate-900 */
+  --fg-muted: #475569;          /* slate-600 */
+  --fg-subtle: #94a3b8;         /* slate-400 */
+  --border: #e2e8f0;            /* slate-200 */
+  --border-strong: #cbd5e1;     /* slate-300 */
+}
+
+/* Dark mode ───────────────────────────────────────────────── */
+.dark {
+  --bg-page: #0a3318;           /* brand-900 */
+  --bg-surface: #0f1d14;        /* near-black with green undertone */
+  --bg-muted: #15231a;
+  --fg: #f1f5f9;                /* slate-100 */
+  --fg-muted: #cbd5e1;          /* slate-300 */
+  --fg-subtle: #64748b;         /* slate-500 */
+  --border: rgba(184, 230, 184, 0.12);   /* brand-200 with low alpha */
+  --border-strong: rgba(184, 230, 184, 0.22);
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--bg-page);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  /* Subtle dark-mode noise — keeps brand-900 from looking flat under stage lights. */
+  .dark body {
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-brand-900);
+  }
+
+  .dark ::selection {
+    background: var(--color-brand-700);
+    color: var(--color-brand-50);
+  }
+
+  /* Default focus ring — brand color. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Soft pulse for the landing-page "go" dot. */
+@keyframes greenlight-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.7; }
+}
+.greenlight-pulse {
+  animation: greenlight-pulse 2.4s ease-in-out infinite;
+}
+
+/* Pen-tip illumination — soft halo expand-and-contract on the brand-green ball. */
+@keyframes pen-glow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(1.35); }
+}
+.pen-glow { animation: pen-glow 2.2s ease-in-out infinite; transform-origin: center; }
+
+/* Subtle inkwell flicker on the ball itself — a hair brighter at peak. */
+@keyframes pen-ball {
+  0%, 100% { fill: var(--color-brand-500); }
+  50%      { fill: var(--color-brand-400); }
+}
+.pen-ball { animation: pen-ball 2.2s ease-in-out infinite; }
+
+/* Gentle floating tilt on the whole pen — keeps the hero from feeling static. */
+@keyframes pen-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-3px) rotate(-1.5deg); }
+}
+.pen-float { animation: pen-float 5s ease-in-out infinite; transform-origin: 70% 70%; }
+
+/* Hero gradient slow drift — adds life without distracting. */
+@keyframes hero-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(0, -2%, 0) scale(1.04); }
+}
+.hero-drift { animation: hero-drift 14s ease-in-out infinite; }
+
+/* Display gradient text effect for the Greenlight wordmark on the hero only. */
+.greenlight-wordmark-hero {
+  background: linear-gradient(180deg,
+    var(--color-brand-700) 0%,
+    var(--color-brand-500) 60%,
+    var(--color-brand-600) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+          color: transparent;
+}
+.dark .greenlight-wordmark-hero {
+  background: linear-gradient(180deg,
+    var(--color-brand-200) 0%,
+    var(--color-brand-300) 55%,
+    var(--color-brand-400) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+          color: transparent;
+}
